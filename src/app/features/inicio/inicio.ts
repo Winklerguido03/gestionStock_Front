@@ -261,4 +261,120 @@ limpiarFiltros(): void {
   this.aplicarFiltrosYOrden();
 }
 
+//MODAL NUEVA CATEGORIA
+
+// Estado del modal de Nuevo Proveedor
+mostrarModalNuevaCategoria: boolean = false;
+guardandoCategoria: boolean = false;
+errorNuevaCategoria: string = '';
+
+nuevaCategoria = {
+  nombreCategoria: '',
+};
+
+abrirModalNuevaCategoria(): void {
+  this.mostrarModalNuevaCategoria = true;
+  this.errorNuevaCategoria = '';
+  this.nuevaCategoria = {
+    nombreCategoria: '',
+  };
+
+
+}
+
+cerrarModalNuevaCategoria(): void {
+  this.mostrarModalNuevaCategoria = false;
+  this.errorNuevaCategoria = '';
+}
+
+guardarNuevaCategoria(): void {
+  const nombreCategoria = this.nuevaCategoria.nombreCategoria.trim();
+  if (!nombreCategoria) {
+    this.errorNuevaCategoria = 'Ingresa el nombre del proveedor.';
+    return;
+  }
+
+  this.guardandoCategoria = true;
+  this.errorNuevaCategoria = '';
+
+  this.productoService.crearCategoria(nombreCategoria).subscribe({
+    next: (catCreada) => {
+      this.guardandoCategoria = false;
+      // Agrega la nueva categoría al desplegable y la deja seleccionada
+      this.listaCategorias = [...this.listaCategorias, catCreada];
+      this.nuevoProducto.idCategoria = catCreada.idCategoria;
+      this.cerrarModalNuevaCategoria(); // Cierra solo el modal de categoría
+    },
+    error: (err) => {
+      this.guardandoCategoria = false;
+      this.errorNuevaCategoria = err.error?.message || 'Error al guardar la categoría.';
+    }
+  });
+}
+
+//MODAL NUEVO PROVEEDOR
+
+// Estado del modal de Nuevo Producto
+mostrarModalNuevoProveedor: boolean = false;
+guardandoProveedor: boolean = false;
+errorNuevoProveedor: string = '';
+
+nuevoProveedor = {
+  nombreProveedor: '',
+  telefono: '',
+  email: '',
+  direccion: ''
+};
+
+abrirModalNuevoProveedor(): void {
+  this.mostrarModalNuevoProveedor = true;
+  this.errorNuevoProveedor = '';
+  this.nuevoProveedor = {
+    nombreProveedor: '',
+    telefono: '',
+    email: '',
+    direccion: ''
+  };
+
+
+}
+
+cerrarModalNuevoProveedor(): void {
+  this.mostrarModalNuevoProveedor = false;
+  this.errorNuevoProveedor = '';
+}
+
+guardarNuevoProveedor(): void {
+  const nombreProveedor = this.nuevoProveedor.nombreProveedor.trim();
+  if (!nombreProveedor) {
+    this.errorNuevoProveedor = 'Ingresa el nombre del proveedor.';
+    return;
+  }
+
+  this.guardandoProveedor= true;
+  this.errorNuevoProveedor = '';
+
+   
+  const proveedor = {
+    nombreProveedor: nombreProveedor,
+    telefono: this.nuevoProveedor.telefono ? Number(this.nuevoProveedor.telefono) : undefined,
+    email: this.nuevoProveedor.email.trim() || undefined,
+    direccion: this.nuevoProveedor.direccion.trim() || undefined
+  };
+
+  this.productoService.crearProveedor(proveedor).subscribe({
+    next: (provCreado) => {
+      this.guardandoProveedor = false;
+      // Agrega la nueva categoría al desplegable y la deja seleccionada
+      this.listaProveedores = [...this.listaProveedores, provCreado];
+      this.nuevoProducto.idProveedor = provCreado.idProveedor;
+      this.cerrarModalNuevoProveedor(); // Cierra solo el modal de categoría
+    },
+    error: (err) => {
+      this.guardandoProveedor = false;
+      this.errorNuevoProveedor = err.error?.message || 'Error al guardar proveedor';
+    }
+  });
+}
+
 }

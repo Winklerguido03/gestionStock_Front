@@ -1,5 +1,83 @@
 <main>
  
+<!-- Ventana Modal Flotante para cargar nueva categoria -->
+ @if (mostrarModalNuevaCategoria) {
+  <div class="modal d-block" tabindex="-1" style="background-color: rgba(0, 0, 0, 0.55);z-index: 1065;">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content shadow-lg border-0">
+
+        <div class="modal-header bg-primary text-white">
+          <h5 class="modal-title mb-0">Registrar Nueva Categoria</h5>
+          <button type="button" class="btn-close btn-close-white" (click)="cerrarModalNuevaCategoria()"></button>
+        </div>
+
+        <div class="modal-body">
+          @if (errorNuevaCategoria) {
+            <div class="alert alert-danger py-2">
+              {{ errorNuevaCategoria }}
+            </div>
+          }
+
+          <div class="row g-3">
+            <div class="col-12">
+              <label class="form-label fw-bold">Nombre de la categoria</label>
+              <input type="text" class="form-control" placeholder="Ej: Snacks"
+                     [(ngModel)]="nuevaCategoria.nombreCategoria" />
+            </div>
+          </div>          
+        </div>
+      </div>
+    </div>
+  </div>
+  }
+
+   <!-- Ventana Modal Flotante para cargar nuevo proveedor -->
+ @if (mostrarModalNuevoProveedor) {
+  <div class="modal d-block" tabindex="-1" style="background-color: rgba(0, 0, 0, 0.55);z-index: 1065;">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content shadow-lg border-0">
+
+        <div class="modal-header bg-primary text-white">
+          <h5 class="modal-title mb-0">Registrar Nuevo Proveedor</h5>
+          <button type="button" class="btn-close btn-close-white" (click)="cerrarModalNuevoProveedor()"></button>
+        </div>
+
+        
+        <div class="modal-body">
+          @if (errorNuevoProveedor) {
+            <div class="alert alert-danger py-2">
+              {{ errorNuevoProveedor }}
+            </div>
+          }
+
+          <div class="row g-3">
+            <div class="col-12">
+              <label class="form-label fw-bold">Nombre del proveedor</label>
+              <input type="text" class="form-control" placeholder="Ej: Snacks"
+                     [(ngModel)]="nuevoProveedor.nombreProveedor" />
+            </div>
+          </div>  
+          <div class="col-md-4">
+              <label class="form-label fw-bold">Telefono</label>
+              <input type="text" class="form-control" min="0" [(ngModel)]="nuevoProveedor.telefono" />
+            </div>
+
+            <div class="col-md-4">
+              <label class="form-label fw-bold">Email</label>
+              <input type="text" class="form-control" min="0" [(ngModel)]="nuevoProveedor.email" />
+            </div>        
+
+            <div class="col-md-4">
+              <label class="form-label fw-bold">Dirección</label>
+              <input type="text" class="form-control" min="0" [(ngModel)]="nuevoProveedor.direccion" />
+            </div>        
+        </div>
+      </div>
+    </div>
+  </div>
+  }        
+        
+
 <!-- Ventana Modal Flotante para Entrada / Salida de Stock -->
 @if (productoSeleccionado) {
   <!-- Fondo oscuro que bloquea el resto de la pantalla -->
@@ -239,24 +317,43 @@
                      [(ngModel)]="nuevoProducto.nombreProducto" />
             </div>
 
-            <div class="col-md-6">
-              <label class="form-label fw-bold">Categoría</label>
-              <select class="form-select" [(ngModel)]="nuevoProducto.idCategoria">
+            <div class="d-flex gap-3">
+              
+              <div class="flex-fill d-flex flex-column gap-2">
+              <label class="form-label fw-bold mb-0">Categoría</label>
+              <div class="d-flex gap-2">
+              <select class="form-select flex-grow-1" [(ngModel)]="nuevoProducto.idCategoria">
                 <option [ngValue]="0" disabled>Seleccione una categoría...</option>
                 @for (cat of listaCategorias; track cat.idCategoria) {
                   <option [ngValue]="cat.idCategoria">{{ cat.nombreCategoria }}</option>
                 }
               </select>
+              <button class="btn btn-primary fw-bold d-flex align-items-center 
+                             justify-content-center flex-shrink-0 p-0" 
+                             style="width: 38px; height: 38px;"
+                             (click)="abrirModalNuevaCategoria()">
+                        +
+                   </button>
+                   </div>
             </div>
 
-            <div class="col-md-6">
-              <label class="form-label fw-bold">Proveedor</label>
-              <select class="form-select" [(ngModel)]="nuevoProducto.idProveedor">
+
+              <div class="flex-fill d-flex flex-column gap-2">
+              <label class="form-label fw-bold mb-0">Proveedor</label>
+              <div class="d-flex gap-2">
+              <select class="form-select flex-grow-1" [(ngModel)]="nuevoProducto.idProveedor">
                 <option [ngValue]="0" disabled>Seleccione un proveedor...</option>
                 @for (prov of listaProveedores; track prov.idProveedor) {
                   <option [ngValue]="prov.idProveedor">{{ prov.nombreProveedor }}</option>
                 }
               </select>
+              <button class="btn btn-primary fw-bold d-flex align-items-center 
+                             justify-content-center flex-shrink-0 p-0" 
+                             style="width: 38px; height: 38px;" (click)="abrirModalNuevoProveedor()">
+                        +
+                   </button>
+                   </div>
+                   </div>
             </div>
 
             <div class="col-md-4">

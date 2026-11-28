@@ -42,4 +42,18 @@ crearProducto(producto: {
   return this.http.post('http://localhost:8080/api/v1/productos', producto);
 }
 
+crearCategoria(nombreCategoria: string): Observable<any> {
+  return this.http.post('http://localhost:8080/api/v1/categorias', 
+    { nombreCategoria });
+}
+
+crearProveedor(proveedor: {
+  nombreProveedor: string;
+  telefono?: number | null;
+  email?: string;
+  direccion?: string;
+}): Observable<any> {
+  return this.http.post('http://localhost:8080/api/v1/proveedores', proveedor);
+}
+
 }
