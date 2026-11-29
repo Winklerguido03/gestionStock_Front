@@ -23,6 +23,11 @@ export const routes: Routes = [
     loadComponent: () => import('./features/categorias/categorias').then((m) => m.Categorias),
   },
   {
+    path: 'proveedores',
+    canActivate: [authGuard],
+    loadComponent: () => import('./features/proveedores/proveedores').then((m) => m.Proveedores),
+  },
+  {
     path: '**', // Cualquier ruta inventada redirige al login
     redirectTo: 'login',
   },

@@ -1,6 +1,7 @@
 import { Component, inject, output } from '@angular/core';
 import { ProductoService } from '../../core/services/producto.service';
 import { FormsModule } from '@angular/forms';
+import { Proveedor } from '../../core/models/proveedor';
 
 @Component({
   selector: 'app-registrar-proveedor',
@@ -10,6 +11,7 @@ import { FormsModule } from '@angular/forms';
 })
 export class RegistrarProveedor {
 
+  proveedorCreado = output<Proveedor>();
   cerrar = output<void>();
 
   private productoService = inject (ProductoService)
