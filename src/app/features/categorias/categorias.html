@@ -32,7 +32,6 @@
                       <th>id</th>
                       <th>Nombre</th>
                       <th class="text-center">Acciones</th>
-                      <th>   </th>
 
                   </tr>
 
@@ -51,12 +50,9 @@
 
                           <td>
 
-                              <a href=""
-                                 class="btn btn-warning btn-sm">
-
-                                  Editar
-
-                              </a>
+                              <button class="btn btn-warning btn-sm" (click)="abrirEditarCategoria(cat)">
+                                Editar
+                              </button>
 
                           </td>
 
@@ -70,43 +66,13 @@
               </div>
           </div>
 
+      
 
 </main>
-
-<!-- Ventana Modal Flotante para cargar nueva categoria -->
- @if (mostrarModalNuevaCategoria) {
-  <div class="modal d-block" tabindex="-1" style="background-color: rgba(0, 0, 0, 0.55);z-index: 1065;">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
-      <div class="modal-content shadow-lg border-0">
-
-        <div class="modal-header bg-primary text-white">
-          <h5 class="modal-title mb-0">Registrar Nueva Categoria</h5>
-          <button type="button" class="btn-close btn-close-white" (click)="cerrarModalNuevaCategoria()"></button>
-        </div>
-
-        <div class="modal-body">
-          @if (errorNuevaCategoria) {
-            <div class="alert alert-danger py-2">
-              {{ errorNuevaCategoria }}
-            </div>
-          }
-
-          <div class="row g-3">
-            <div class="col-12">
-              <label class="form-label fw-bold">Nombre de la categoria</label>
-              <input type="text" class="form-control" placeholder="Ej: Snacks"
-                     [(ngModel)]="nuevaCategoria.nombreCategoria" />
-            </div>
-          </div>  
-          
-          <div class="modal-footer">
-          <button type="button" class="btn btn-primary" [disabled]="guardandoCategoria" (click)="guardarNuevaCategoria()">
-            {{ guardandoCategoria ? 'Guardando...' : 'Guardar Categoria' }}
-          </button>
-        </div>
-
-        </div>
-      </div>
-    </div>
-  </div>
-  }
+@if (mostrarModalNuevaCategoria) {
+  <app-registrar-categoria
+    [categoriaEditar]="categoriaSeleccionada"
+    (categoriaCreada)="guardarNuevaCategoria()"
+    (cerrar)="mostrarModalNuevaCategoria = false"
+  />
+}

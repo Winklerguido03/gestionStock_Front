@@ -19,4 +19,8 @@ export class CategoriaService {
     return this.http.post<Categoria>(this.apiUrl, categoria);
   }
 
+  actualizarCategoria(id: number, categoria: { nombreCategoria: string }): Observable<Categoria> {
+  return this.http.put<Categoria>(`${this.apiUrl}/${id}`, categoria);
+}
+
 }

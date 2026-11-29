@@ -29,4 +29,8 @@ crearProveedor(proveedor: {
   return this.http.post('http://localhost:8080/api/v1/proveedores', proveedor);
 }
 
+actualizarProveedor(id: number, proveedor: any): Observable<Proveedor> {
+  return this.http.put<Proveedor>(`${this.apiUrl}/${id}`, proveedor);
+}
+
 }

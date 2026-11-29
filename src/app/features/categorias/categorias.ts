@@ -2,10 +2,11 @@ import { Component, inject, OnInit, signal } from '@angular/core';
 import { CategoriaService } from '../../core/services/categoria.service';
 import { Categoria } from '../../core/models/categoria';
 import { FormsModule } from '@angular/forms';
+import { RegistrarCategoria } from '../registrar-categoria/registrar-categoria';
 
 @Component({
   selector: 'app-categorias',
-  imports: [FormsModule],
+  imports: [FormsModule, RegistrarCategoria],
   templateUrl: './categorias.html',
   styleUrl: './categorias.css',
 })
@@ -44,18 +45,24 @@ mostrarModalNuevaCategoria: boolean = false;
 guardandoCategoria: boolean = false;
 errorNuevaCategoria: string = '';
 
+categoriaSeleccionada: Categoria | null = null;
+
 nuevaCategoria = {
   nombreCategoria: '',
 };
 
 abrirModalNuevaCategoria(): void {
+  this.categoriaSeleccionada=null; //Modo crear
   this.mostrarModalNuevaCategoria = true;
   this.errorNuevaCategoria = '';
   this.nuevaCategoria = {
     nombreCategoria: '',
   };
+}
 
-
+abrirEditarCategoria(cat: Categoria): void {
+  this.categoriaSeleccionada = cat; // Modo Editar
+  this.mostrarModalNuevaCategoria = true;
 }
 
 cerrarModalNuevaCategoria(): void {
@@ -64,6 +71,10 @@ cerrarModalNuevaCategoria(): void {
 }
 
 guardarNuevaCategoria(): void {
+  this.mostrarModalNuevaCategoria = false;
+  this.categoriaSeleccionada = null;
+  this.cargarCategorias(); // Refresca la tabla
+
   const nombreCategoria = this.nuevaCategoria.nombreCategoria.trim();
   if (!nombreCategoria) {
     this.errorNuevaCategoria = 'Ingresa el nombre de la categoria';
@@ -85,5 +96,6 @@ guardarNuevaCategoria(): void {
     }
   });
 }
+
 
 }
