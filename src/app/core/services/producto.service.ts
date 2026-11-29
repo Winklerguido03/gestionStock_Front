@@ -7,6 +7,7 @@ import { Observable } from 'rxjs';
   providedIn: 'root',
 })
 export class ProductoService {
+
   private http = inject(HttpClient);
   private apiUrl = 'http://localhost:8080/api/v1/productos';
 
