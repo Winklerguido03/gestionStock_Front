@@ -18,6 +18,7 @@ export class Proveedores implements OnInit{
   error = signal<string | null>(null);
 
   mostrarModalNuevoProveedor: boolean = false;
+  proveedorSeleccionado: Proveedor | null = null;
 
   ngOnInit(): void {
     this.cargarProveedores();
@@ -39,12 +40,19 @@ export class Proveedores implements OnInit{
   }
 
   abrirModalNuevoProveedor(): void {
+    this.proveedorSeleccionado = null; // Modo Crear
     this.mostrarModalNuevoProveedor = true;
   }
 
-  guardarProveedor(provCreado: Proveedor): void {
-    this.proveedores.update((lista) => [...lista, provCreado]);
+  abrirEditarProveedor(prov: Proveedor): void {
+    this.proveedorSeleccionado = prov; // Modo Editar
+    this.mostrarModalNuevoProveedor = true;
+  }
+
+  guardarProveedor(): void {
     this.mostrarModalNuevoProveedor = false;
+    this.proveedorSeleccionado = null;
+    this.cargarProveedores(); // Refresca la tabla con los cambios
   }
 
 }

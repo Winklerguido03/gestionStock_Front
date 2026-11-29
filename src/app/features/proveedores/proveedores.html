@@ -57,12 +57,9 @@
 
                           <td>
 
-                              <a href=""
-                                 class="btn btn-warning btn-sm">
-
-                                  Editar
-
-                              </a>
+                              <button class="btn btn-warning btn-sm" (click)="abrirEditarProveedor(prov)">
+                                      Editar
+                              </button>
 
                           </td>
 
@@ -78,8 +75,9 @@
 
 @if (mostrarModalNuevoProveedor) {
     <app-registrar-proveedor
-      (proveedorCreado)="guardarProveedor($event)"
-      (cerrar)="mostrarModalNuevoProveedor = false"
+       [proveedorEditar]="proveedorSeleccionado"
+       (proveedorCreado)="guardarProveedor()"
+       (cerrar)="mostrarModalNuevoProveedor = false"
     />
   }
 
