@@ -1,0 +1,60 @@
+<!-- Ventana Modal Flotante para Entrada / Salida de Stock -->
+  <!-- Fondo oscuro que bloquea el resto de la pantalla -->
+  <div class="modal d-block" tabindex="-1" style="background-color: rgba(0, 0, 0, 0.55);">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content shadow-lg border-0">
+
+        <!-- Cabecera verde (ENTRADA) o roja (SALIDA) -->
+        <div class="modal-header text-white"
+             [class.bg-success]="tipoMovimiento() === 'INGRESO'"
+             [class.bg-danger]="tipoMovimiento() === 'EGRESO'">
+          <h5 class="modal-title mb-0">
+            {{ tipoMovimiento() === 'INGRESO' ? 'Registrar Ingreso' : 'Registrar Egreso' }} de Stock
+          </h5>
+          <button type="button" class="btn-close btn-close-white" (click)="cerrar.emit()"></button>
+        </div>
+
+        <!-- Cuerpo del modal -->
+        <div class="modal-body">
+          <div class="mb-3 p-2 bg-light rounded border">
+            <div class="fw-bold">{{ productoSeleccionado().nombreProducto }}</div>
+            <small class="text-muted">Stock actual disponible: <strong>{{ productoSeleccionado().stock }} u.</strong></small>
+          </div>
+
+          @if (errorMovimiento) {
+            <div class="alert alert-danger py-2">{{ errorMovimiento }}</div>
+          }
+
+          <div class="mb-3">
+            <label class="form-label fw-bold">Cantidad</label>
+            <input type="number" class="form-control" min="1"
+                   [max]="tipoMovimiento() === 'EGRESO' ? productoSeleccionado().stock : null"
+                   [(ngModel)]="cantidadMovimiento" />
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label fw-bold">Motivo / Observación (opcional)</label>
+            <input type="text" class="form-control"
+                   [placeholder]="tipoMovimiento() === 'INGRESO' ? 'Ej: Compra a proveedor' : 'Ej: Venta / Consumo'"
+                   [(ngModel)]="motivoMovimiento" />
+          </div>
+        </div>
+
+        <!-- Pie con botones -->
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" (click)="cerrar.emit()">
+            Cancelar
+          </button>
+          <button type="button" class="btn"
+                  [class.btn-success]="tipoMovimiento() === 'INGRESO'"
+                  [class.btn-danger]="tipoMovimiento() === 'EGRESO'"
+                  [disabled]="guardandoMovimiento"
+                  (click)="confirmarMovimiento()">
+            {{ guardandoMovimiento ? 'Guardando...' : 'Confirmar' }}
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+

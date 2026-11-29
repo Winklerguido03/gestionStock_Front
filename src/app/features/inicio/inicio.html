@@ -1,144 +1,14 @@
 <main>
- 
-<!-- Ventana Modal Flotante para cargar nueva categoria -->
- @if (mostrarModalNuevaCategoria) {
-  <div class="modal d-block" tabindex="-1" style="background-color: rgba(0, 0, 0, 0.55);z-index: 1065;">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
-      <div class="modal-content shadow-lg border-0">
 
-        <div class="modal-header bg-primary text-white">
-          <h5 class="modal-title mb-0">Registrar Nueva Categoria</h5>
-          <button type="button" class="btn-close btn-close-white" (click)="cerrarModalNuevaCategoria()"></button>
-        </div>
-
-        <div class="modal-body">
-          @if (errorNuevaCategoria) {
-            <div class="alert alert-danger py-2">
-              {{ errorNuevaCategoria }}
-            </div>
-          }
-
-          <div class="row g-3">
-            <div class="col-12">
-              <label class="form-label fw-bold">Nombre de la categoria</label>
-              <input type="text" class="form-control" placeholder="Ej: Snacks"
-                     [(ngModel)]="nuevaCategoria.nombreCategoria" />
-            </div>
-          </div>          
-        </div>
-      </div>
-    </div>
-  </div>
-  }
-
-   <!-- Ventana Modal Flotante para cargar nuevo proveedor -->
- @if (mostrarModalNuevoProveedor) {
-  <div class="modal d-block" tabindex="-1" style="background-color: rgba(0, 0, 0, 0.55);z-index: 1065;">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
-      <div class="modal-content shadow-lg border-0">
-
-        <div class="modal-header bg-primary text-white">
-          <h5 class="modal-title mb-0">Registrar Nuevo Proveedor</h5>
-          <button type="button" class="btn-close btn-close-white" (click)="cerrarModalNuevoProveedor()"></button>
-        </div>
-
-        
-        <div class="modal-body">
-          @if (errorNuevoProveedor) {
-            <div class="alert alert-danger py-2">
-              {{ errorNuevoProveedor }}
-            </div>
-          }
-
-          <div class="row g-3">
-            <div class="col-12">
-              <label class="form-label fw-bold">Nombre del proveedor</label>
-              <input type="text" class="form-control" placeholder="Ej: Snacks"
-                     [(ngModel)]="nuevoProveedor.nombreProveedor" />
-            </div>
-          </div>  
-          <div class="col-md-4">
-              <label class="form-label fw-bold">Telefono</label>
-              <input type="text" class="form-control" min="0" [(ngModel)]="nuevoProveedor.telefono" />
-            </div>
-
-            <div class="col-md-4">
-              <label class="form-label fw-bold">Email</label>
-              <input type="text" class="form-control" min="0" [(ngModel)]="nuevoProveedor.email" />
-            </div>        
-
-            <div class="col-md-4">
-              <label class="form-label fw-bold">Dirección</label>
-              <input type="text" class="form-control" min="0" [(ngModel)]="nuevoProveedor.direccion" />
-            </div>        
-        </div>
-      </div>
-    </div>
-  </div>
-  }        
-        
-
-<!-- Ventana Modal Flotante para Entrada / Salida de Stock -->
 @if (productoSeleccionado) {
-  <!-- Fondo oscuro que bloquea el resto de la pantalla -->
-  <div class="modal d-block" tabindex="-1" style="background-color: rgba(0, 0, 0, 0.55);">
-    <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content shadow-lg border-0">
-
-        <!-- Cabecera verde (ENTRADA) o roja (SALIDA) -->
-        <div class="modal-header text-white"
-             [class.bg-success]="tipoMovimiento === 'INGRESO'"
-             [class.bg-danger]="tipoMovimiento === 'EGRESO'">
-          <h5 class="modal-title mb-0">
-            {{ tipoMovimiento === 'INGRESO' ? 'Registrar Ingreso' : 'Registrar Egreso' }} de Stock
-          </h5>
-          <button type="button" class="btn-close btn-close-white" (click)="cerrarMovimiento()"></button>
-        </div>
-
-        <!-- Cuerpo del modal -->
-        <div class="modal-body">
-          <div class="mb-3 p-2 bg-light rounded border">
-            <div class="fw-bold">{{ productoSeleccionado.nombreProducto }}</div>
-            <small class="text-muted">Stock actual disponible: <strong>{{ productoSeleccionado.stock }} u.</strong></small>
-          </div>
-
-          @if (errorMovimiento) {
-            <div class="alert alert-danger py-2">{{ errorMovimiento }}</div>
-          }
-
-          <div class="mb-3">
-            <label class="form-label fw-bold">Cantidad</label>
-            <input type="number" class="form-control" min="1"
-                   [max]="tipoMovimiento === 'EGRESO' ? productoSeleccionado.stock : null"
-                   [(ngModel)]="cantidadMovimiento" />
-          </div>
-
-          <div class="mb-2">
-            <label class="form-label fw-bold">Motivo / Observación (opcional)</label>
-            <input type="text" class="form-control"
-                   [placeholder]="tipoMovimiento === 'INGRESO' ? 'Ej: Compra a proveedor' : 'Ej: Venta / Consumo'"
-                   [(ngModel)]="motivoMovimiento" />
-          </div>
-        </div>
-
-        <!-- Pie con botones -->
-        <div class="modal-footer">
-          <button type="button" class="btn btn-outline-secondary" (click)="cerrarMovimiento()">
-            Cancelar
-          </button>
-          <button type="button" class="btn"
-                  [class.btn-success]="tipoMovimiento === 'INGRESO'"
-                  [class.btn-danger]="tipoMovimiento === 'EGRESO'"
-                  [disabled]="guardandoMovimiento"
-                  (click)="confirmarMovimiento()">
-            {{ guardandoMovimiento ? 'Guardando...' : 'Confirmar' }}
-          </button>
-        </div>
-
-      </div>
-    </div>
-  </div>
+  <app-registrar-entrada-salida-stock
+    [productoSeleccionado]="productoSeleccionado"
+    [tipoMovimiento]="tipoMovimiento"
+    (movimientoGuardado)="movimientoGuardado()"
+    (cerrar)="productoSeleccionado = null"
+  />
 }
+        
   
  <div class="container mt-4">
 
@@ -249,20 +119,12 @@
                       <tr>
 
                           <td>{{prod.idProducto}}</td>
-
                           <td>{{ prod.nombreProducto }}</td>
-
                           <td>{{ prod.nombreCategoria}}</td>
-
                           <td>{{ prod.nombreProveedor}}</td>
-
                           <td>${{ prod.precioCompra }}</td>
-
                           <td>${{ prod.precioVenta }}</td>
-
                           <td>{{ prod.stock }}</td>
-
-                          <!-- En <thead> -->
                    
                           <td class="text-center">
                              <button class="btn btn-sm btn-success me-1" (click)="abrirMovimiento(prod, 'INGRESO')">
@@ -277,114 +139,24 @@
 
                               <a href=""
                                  class="btn btn-warning btn-sm">
-
                                   Editar
-
                               </a>
 
                           </td>
 
-                  
                       </tr>
                   }
                   </tbody>
-
               </table>
             }
               </div>
           </div>
 
-          <!-- Ventana Modal para Registrar Nuevo Producto -->
-@if (mostrarModalNuevo) {
-  <div class="modal d-block" tabindex="-1" style="background-color: rgba(0, 0, 0, 0.55);">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
-      <div class="modal-content shadow-lg border-0">
-
-        <div class="modal-header bg-primary text-white">
-          <h5 class="modal-title mb-0">Registrar Nuevo Producto</h5>
-          <button type="button" class="btn-close btn-close-white" (click)="cerrarModalNuevoProducto()"></button>
-        </div>
-
-        <div class="modal-body">
-          @if (errorNuevoProducto) {
-            <div class="alert alert-danger py-2">{{ errorNuevoProducto }}</div>
-          }
-
-          <div class="row g-3">
-            <div class="col-12">
-              <label class="form-label fw-bold">Nombre del producto</label>
-              <input type="text" class="form-control" placeholder="Ej: Papas Fritas Clásicas 400g"
-                     [(ngModel)]="nuevoProducto.nombreProducto" />
-            </div>
-
-            <div class="d-flex gap-3">
-              
-              <div class="flex-fill d-flex flex-column gap-2">
-              <label class="form-label fw-bold mb-0">Categoría</label>
-              <div class="d-flex gap-2">
-              <select class="form-select flex-grow-1" [(ngModel)]="nuevoProducto.idCategoria">
-                <option [ngValue]="0" disabled>Seleccione una categoría...</option>
-                @for (cat of listaCategorias; track cat.idCategoria) {
-                  <option [ngValue]="cat.idCategoria">{{ cat.nombreCategoria }}</option>
-                }
-              </select>
-              <button class="btn btn-primary fw-bold d-flex align-items-center 
-                             justify-content-center flex-shrink-0 p-0" 
-                             style="width: 38px; height: 38px;"
-                             (click)="abrirModalNuevaCategoria()">
-                        +
-                   </button>
-                   </div>
-            </div>
-
-
-              <div class="flex-fill d-flex flex-column gap-2">
-              <label class="form-label fw-bold mb-0">Proveedor</label>
-              <div class="d-flex gap-2">
-              <select class="form-select flex-grow-1" [(ngModel)]="nuevoProducto.idProveedor">
-                <option [ngValue]="0" disabled>Seleccione un proveedor...</option>
-                @for (prov of listaProveedores; track prov.idProveedor) {
-                  <option [ngValue]="prov.idProveedor">{{ prov.nombreProveedor }}</option>
-                }
-              </select>
-              <button class="btn btn-primary fw-bold d-flex align-items-center 
-                             justify-content-center flex-shrink-0 p-0" 
-                             style="width: 38px; height: 38px;" (click)="abrirModalNuevoProveedor()">
-                        +
-                   </button>
-                   </div>
-                   </div>
-            </div>
-
-            <div class="col-md-4">
-              <label class="form-label fw-bold">Precio Compra ($)</label>
-              <input type="number" class="form-control" min="0" [(ngModel)]="nuevoProducto.precioCompra" />
-            </div>
-
-            <div class="col-md-4">
-              <label class="form-label fw-bold">Precio Venta ($)</label>
-              <input type="number" class="form-control" min="0" [(ngModel)]="nuevoProducto.precioVenta" />
-            </div>
-
-            <div class="col-md-4">
-              <label class="form-label fw-bold">Stock Inicial</label>
-              <input type="number" class="form-control" min="0" [(ngModel)]="nuevoProducto.stock" />
-            </div>
-          </div>
-        </div>
-
-        <div class="modal-footer">
-          <button type="button" class="btn btn-outline-secondary" (click)="cerrarModalNuevoProducto()">
-            Cancelar
-          </button>
-          <button type="button" class="btn btn-primary" [disabled]="guardandoProducto" (click)="guardarNuevoProducto()">
-            {{ guardandoProducto ? 'Guardando...' : 'Guardar Producto' }}
-          </button>
-        </div>
-
-      </div>
-    </div>
-  </div>
+         @if (mostrarModalNuevoProducto) {
+  <app-registrar-producto
+    (guardado)="guardarNuevoProducto()"
+    (cerrar)="mostrarModalNuevoProducto = false"
+  />
 }
 
 </main>

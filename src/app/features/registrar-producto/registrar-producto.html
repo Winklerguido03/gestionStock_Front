@@ -1,0 +1,105 @@
+   @if (mostrarModalNuevaCategoria) {
+  <app-registrar-categoria
+    (categoriaCreada)="categoriaCreada($event)"
+    (cerrar)="mostrarModalNuevaCategoria = false"
+  />
+}
+
+@if (mostrarModalNuevoProveedor) {
+  <app-registrar-proveedor
+    (proveedorCreado)="proveedorCreado($event)"
+    (cerrar)="mostrarModalNuevoProveedor = false"
+  />
+}
+ 
+ <!-- Ventana Modal para Registrar Nuevo Producto -->
+  <div class="modal d-block" tabindex="-1" style="background-color: rgba(0, 0, 0, 0.55);">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content shadow-lg border-0">
+
+        <div class="modal-header bg-primary text-white">
+          <h5 class="modal-title mb-0">Registrar Nuevo Producto</h5>
+          <button type="button" class="btn-close btn-close-white" (click)="cerrarModalNuevoProducto()"></button>
+        </div>
+
+        <div class="modal-body">
+          @if (errorNuevoProducto) {
+            <div class="alert alert-danger py-2">{{ errorNuevoProducto }}</div>
+          }
+
+          <div class="row g-3">
+            <div class="col-12">
+              <label class="form-label fw-bold">Nombre del producto</label>
+              <input type="text" class="form-control" placeholder="Ej: Papas Fritas Clásicas 400g"
+                     [(ngModel)]="nuevoProducto.nombreProducto" />
+            </div>
+
+            <div class="d-flex gap-3">
+              
+              <div class="flex-fill d-flex flex-column gap-2">
+              <label class="form-label fw-bold mb-0">Categoría</label>
+              <div class="d-flex gap-2">
+              <select class="form-select flex-grow-1" [(ngModel)]="nuevoProducto.idCategoria">
+                <option [ngValue]="0" disabled>Seleccione una categoría...</option>
+                @for (cat of listaCategorias; track cat.idCategoria) {
+                  <option [ngValue]="cat.idCategoria">{{ cat.nombreCategoria }}</option>
+                }
+              </select>
+              <button class="btn btn-primary fw-bold d-flex align-items-center 
+                             justify-content-center flex-shrink-0 p-0" 
+                             style="width: 38px; height: 38px;"
+                             (click)="abrirModalNuevaCategoria()">
+                        +
+                   </button>
+                   </div>
+            </div>
+
+
+              <div class="flex-fill d-flex flex-column gap-2">
+              <label class="form-label fw-bold mb-0">Proveedor</label>
+              <div class="d-flex gap-2">
+              <select class="form-select flex-grow-1" [(ngModel)]="nuevoProducto.idProveedor">
+                <option [ngValue]="0" disabled>Seleccione un proveedor...</option>
+                @for (prov of listaProveedores; track prov.idProveedor) {
+                  <option [ngValue]="prov.idProveedor">{{ prov.nombreProveedor }}</option>
+                }
+              </select>
+              <button class="btn btn-primary fw-bold d-flex align-items-center 
+                             justify-content-center flex-shrink-0 p-0" 
+                             style="width: 38px; height: 38px;" (click)="abrirModalNuevoProveedor()">
+                        +
+                   </button>
+                   </div>
+                   </div>
+            </div>
+
+            <div class="col-md-4">
+              <label class="form-label fw-bold">Precio Compra ($)</label>
+              <input type="number" class="form-control" min="0" [(ngModel)]="nuevoProducto.precioCompra" />
+            </div>
+
+            <div class="col-md-4">
+              <label class="form-label fw-bold">Precio Venta ($)</label>
+              <input type="number" class="form-control" min="0" [(ngModel)]="nuevoProducto.precioVenta" />
+            </div>
+
+            <div class="col-md-4">
+              <label class="form-label fw-bold">Stock Inicial</label>
+              <input type="number" class="form-control" min="0" [(ngModel)]="nuevoProducto.stock" />
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" (click)="cerrarModalNuevoProducto()">
+            Cancelar
+          </button>
+          <button type="button" class="btn btn-primary" [disabled]="guardandoProducto" (click)="guardarNuevoProducto()">
+            {{ guardandoProducto ? 'Guardando...' : 'Guardar Producto' }}
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
