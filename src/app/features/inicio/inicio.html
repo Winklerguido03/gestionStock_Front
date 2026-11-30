@@ -137,10 +137,9 @@
 
                           <td>
 
-                              <a href=""
-                                 class="btn btn-warning btn-sm">
-                                  Editar
-                              </a>
+                              <button class="btn btn-warning btn-sm" (click)="abrirEditarProducto(prod)">
+                                      Editar
+                              </button>
 
                           </td>
 
@@ -154,6 +153,7 @@
 
          @if (mostrarModalNuevoProducto) {
   <app-registrar-producto
+    [productoEditar]="productoAEditar"
     (guardado)="guardarNuevoProducto()"
     (cerrar)="mostrarModalNuevoProducto = false"
   />

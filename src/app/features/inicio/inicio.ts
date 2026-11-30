@@ -35,6 +35,7 @@ export class Inicio implements OnInit{
   mostrarModalNuevoProducto = false;
   productoSeleccionado: Producto | null = null;
   tipoMovimiento: 'INGRESO' | 'EGRESO' = 'INGRESO';
+  productoAEditar: Producto | null = null;
 
   ngOnInit(): void {
     this.cargarProductos();
@@ -126,10 +127,17 @@ export class Inicio implements OnInit{
 
   abrirModalNuevoProducto(): void {
     this.mostrarModalNuevoProducto = true;
+    this.productoAEditar = null; // Modo Crear
   }
+
+  abrirEditarProducto(prod: Producto): void {
+  this.productoAEditar = prod; // Modo Editar
+  this.mostrarModalNuevoProducto = true;
+}
 
   guardarNuevoProducto(): void {
     this.mostrarModalNuevoProducto = false;
+    this.productoAEditar = null;
     this.cargarProductos();
   }
 

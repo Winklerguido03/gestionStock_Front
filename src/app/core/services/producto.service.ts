@@ -61,4 +61,5 @@ actualizarProducto(id: number, producto: any): Observable<any> {
   return this.http.put(`${this.apiUrl}/${id}`, producto);
 }
 
+
 }

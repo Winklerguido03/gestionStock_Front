@@ -1,4 +1,4 @@
-import { Component, inject, output, signal } from '@angular/core';
+import { Component, inject, input, OnInit, output, signal } from '@angular/core';
 import { ProductoService } from '../../core/services/producto.service';
 import { Producto } from '../../core/models/producto';
 import { FormsModule } from '@angular/forms';
@@ -11,19 +11,19 @@ import { RegistrarProveedor } from '../registrar-proveedor/registrar-proveedor';
   templateUrl: './registrar-producto.html',
   styleUrl: './registrar-producto.css',
 })
-export class RegistrarProducto {
+export class RegistrarProducto implements OnInit{
 
 private productoService = inject(ProductoService);
 
-  // Avisos hacia el componente padre (Inicio)
+  // Si viene con datos, estamos EDITANDO; si es null, estamos CREANDO
+  productoEditar = input<any>(null);
+
   guardado = output<void>();
   cerrar = output<void>();
 
-  // Listas para los <select>
-  listaCategorias: { idCategoria: number; nombreCategoria: string }[] = [];
-  listaProveedores: { idProveedor: number; nombreProveedor: string }[] = [];
+  listaCategorias = signal<{ idCategoria: number; nombreCategoria: string }[]>([]);
+  listaProveedores = signal<{ idProveedor: number; nombreProveedor: string }[]>([]);
 
-  // Estado del formulario de Nuevo Producto
   guardandoProducto: boolean = false;
   errorNuevoProducto: string = '';
 
@@ -36,13 +36,39 @@ private productoService = inject(ProductoService);
     idProveedor: 0,
   };
 
-  // Estados de sub-modales
   mostrarModalNuevaCategoria: boolean = false;
   mostrarModalNuevoProveedor: boolean = false;
 
   ngOnInit(): void {
-    this.productoService.obtenerCategorias().subscribe((cats) => (this.listaCategorias = cats));
-    this.productoService.obtenerProveedores().subscribe((provs) => (this.listaProveedores = provs));
+    const prod = this.productoEditar();
+    if (prod) {
+      this.nuevoProducto = {
+        nombreProducto: prod.nombreProducto,
+        precioCompra: prod.precioCompra,
+        precioVenta: prod.precioVenta,
+        stock: prod.stock,
+        idCategoria: prod.idCategoria || 0,
+        idProveedor: prod.idProveedor || 0,
+      };
+    }
+
+    // Carga categorías y selecciona la del producto si estamos editando
+    this.productoService.obtenerCategorias().subscribe((cats) => {
+      this.listaCategorias.set(cats);
+      if (prod && !this.nuevoProducto.idCategoria) {
+        const encontrada = cats.find((c) => c.nombreCategoria === prod.nombreCategoria);
+        if (encontrada) this.nuevoProducto.idCategoria = encontrada.idCategoria;
+      }
+    });
+
+    // Carga proveedores y selecciona el del producto si estamos editando
+    this.productoService.obtenerProveedores().subscribe((provs) => {
+      this.listaProveedores.set(provs);
+      if (prod && !this.nuevoProducto.idProveedor) {
+        const encontrado = provs.find((p) => p.nombreProveedor === prod.nombreProveedor);
+        if (encontrado) this.nuevoProducto.idProveedor = encontrado.idProveedor;
+      }
+    });
   }
 
   cerrarModalNuevoProducto(): void {
@@ -70,55 +96,47 @@ private productoService = inject(ProductoService);
     this.guardandoProducto = true;
     this.errorNuevoProducto = '';
 
-    this.productoService
-      .crearProducto({
-        ...this.nuevoProducto,
-        idCategoria: Number(this.nuevoProducto.idCategoria),
-        idProveedor: Number(this.nuevoProducto.idProveedor),
-      })
-      .subscribe({
-        next: () => {
-          this.guardandoProducto = false;
-          this.guardado.emit(); // Avisa a Inicio que guardó y cierre el modal
-        },
-        error: (err) => {
-          this.guardandoProducto = false;
-          this.errorNuevoProducto = err.error?.message || 'Error al guardar el producto.';
-        },
-      });
-  }
+    const payload = {
+      ...this.nuevoProducto,
+      idCategoria: Number(this.nuevoProducto.idCategoria),
+      idProveedor: Number(this.nuevoProducto.idProveedor),
+    };
 
-  // --- SUB-MODAL CATEGORÍA ---
+    const prod = this.productoEditar();
+    const peticion$ = prod
+      ? this.productoService.actualizarProducto(prod.idProducto, payload)
+      : this.productoService.crearProducto(payload);
+
+    peticion$.subscribe({
+      next: () => {
+        this.guardandoProducto = false;
+        this.guardado.emit();
+      },
+      error: (err) => {
+        this.guardandoProducto = false;
+        this.errorNuevoProducto = err.error?.message || 'Error al guardar el producto.';
+      },
+    });
+  }
 
   abrirModalNuevaCategoria(): void {
     this.mostrarModalNuevaCategoria = true;
   }
 
-cerrarModalNuevaCategoria(): void {
-    this.cerrar.emit();
-  }
-
   categoriaCreada(catCreada: any): void {
-    this.listaCategorias = [...this.listaCategorias, catCreada];
-    this.nuevoProducto.idCategoria = catCreada.idCategoria;
+    this.listaCategorias.update((lista) => [...lista, catCreada]);
+    this.nuevoProducto.idCategoria = Number(catCreada.idCategoria);
     this.mostrarModalNuevaCategoria = false;
   }
-
-  // --- SUB-MODAL PROVEEDOR ---
 
   abrirModalNuevoProveedor(): void {
     this.mostrarModalNuevoProveedor = true;
   }
 
-  cerrarModalNuevoProveedor(): void {
-    this.cerrar.emit();
-  }
-
   proveedorCreado(provCreado: any): void {
-    this.listaProveedores = [...this.listaProveedores, provCreado];
-    this.nuevoProducto.idProveedor = provCreado.idProveedor;
+    this.listaProveedores.update((lista) => ([...lista, provCreado]));
+    this.nuevoProducto.idProveedor = Number(provCreado.idProveedor);
     this.mostrarModalNuevoProveedor = false;
   }
-
 
 }
