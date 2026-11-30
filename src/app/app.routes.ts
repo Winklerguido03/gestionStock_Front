@@ -28,6 +28,11 @@ export const routes: Routes = [
     loadComponent: () => import('./features/proveedores/proveedores').then((m) => m.Proveedores),
   },
   {
+  path: 'historial',
+  canActivate: [authGuard],
+  loadComponent: () => import('./features/historial/historial').then((m) => m.Historial),
+  },
+  {
     path: '**', // Cualquier ruta inventada redirige al login
     redirectTo: 'login',
   },

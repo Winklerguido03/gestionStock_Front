@@ -61,5 +61,9 @@ actualizarProducto(id: number, producto: any): Observable<any> {
   return this.http.put(`${this.apiUrl}/${id}`, producto);
 }
 
+obtenerHistorial(): Observable<any[]> {
+  return this.http.get<any[]>('http://localhost:8080/api/v1/movimientos');
+}
+
 
 }

@@ -1,0 +1,64 @@
+<main>
+  <div class="container mt-4">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3 mb-3">
+      <h2>Historial de Movimientos</h2>
+
+      <div class="col-12 col-md-3">
+        <select
+          class="form-select"
+          [value]="filtroTipo()"
+          (change)="filtroTipo.set($any($event.target).value)"
+        >
+          <option value="TODOS">Todos los movimientos</option>
+          <option value="INGRESO">Solo Ingresos</option>
+          <option value="EGRESO">Solo Egresos</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="table-responsive">
+      @if (cargando()) {
+        <p class="text-center text-muted my-3">Cargando movimientos...</p>
+      } @else if (error()) {
+        <div class="alert alert-danger" role="alert">{{ error() }}</div>
+      } @else if (movimientosFiltrados().length === 0) {
+        <p class="text-center text-muted my-3">No hay movimientos registrados.</p>
+      } @else {
+        <table class="table table-striped table-hover table-bordered align-middle">
+          <thead class="table-dark">
+            <tr>
+              <th>#</th>
+              <th>Fecha</th>
+              <th>Tipo</th>
+              <th>Producto</th>
+              <th class="text-center">Cantidad</th>
+              <th>Responsable</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (mov of movimientosFiltrados(); track $index) {
+              <tr>
+                <td>{{ mov.idMovimiento }}</td>
+                <td>{{ mov.fecha | date: 'dd/MM/yyyy' }}</td>
+                <td>
+                  <span
+                    class="badge"
+                    [class.bg-success]="mov.tipo === 'INGRESO'"
+                    [class.bg-danger]="mov.tipo === 'EGRESO'"
+                  >
+                    {{ mov.tipo }}
+                  </span>
+                </td>
+                <td class="fw-semibold">{{ mov.nombreProducto }}</td>
+                <td class="text-center fw-bold">
+                  {{ mov.tipo === 'INGRESO' ? '+' : '-' }}{{ mov.cantidad }} u.
+                </td>
+                <td>{{ mov.nombreUsuario }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      }
+    </div>
+  </div>
+</main>
