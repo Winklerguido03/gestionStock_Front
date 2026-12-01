@@ -12,6 +12,7 @@ export class AltaEmpleados {
 
 private authService = inject(AuthService);
 
+  email= '';
   username = '';
   password = '';
   confirmarPassword = '';
@@ -24,8 +25,12 @@ private authService = inject(AuthService);
     this.mensajeExito.set('');
     this.mensajeError.set('');
 
-    if (!this.username.trim() || !this.password) {
-      this.mensajeError.set('Completa el usuario y la contraseña.');
+    if (!this.username.trim() || !this.email.trim() || !this.password) {
+      this.mensajeError.set('Completa el nombre, el correo electrónico y la contraseña.');
+      return;
+    }
+    if (this.password.length < 4) {
+      this.mensajeError.set('La contraseña debe tener al menos 4 caracteres.');
       return;
     }
     if (this.password !== this.confirmarPassword) {
@@ -34,19 +39,28 @@ private authService = inject(AuthService);
     }
 
     this.guardando.set(true);
-    this.authService.registrarEmpleado({ username: this.username.trim(), password: this.password }).subscribe({
-      next: () => {
-        this.guardando.set(false);
-        this.mensajeExito.set(`Empleado "${this.username.trim()}" creado correctamente.`);
-        this.username = '';
-        this.password = '';
-        this.confirmarPassword = '';
-      },
-      error: (err) => {
-        this.guardando.set(false);
-        this.mensajeError.set(err.error?.message || 'Error al registrar el empleado.');
-      },
-    });
+    this.authService
+      .registrarEmpleado({
+        username: this.username.trim(),
+        email: this.email.trim(),
+        password: this.password,
+      })
+      .subscribe({
+        next: () => {
+          this.guardando.set(false);
+          this.mensajeExito.set(
+            `Empleado "${this.username.trim()}" creado. Ya puede iniciar sesión con ${this.email.trim()}.`
+          );
+          this.username = '';
+          this.email = '';
+          this.password = '';
+          this.confirmarPassword = '';
+        },
+        error: (err) => {
+          this.guardando.set(false);
+          this.mensajeError.set(err.error?.message || 'Error al registrar el empleado.');
+        },
+      });
   }
 
 }

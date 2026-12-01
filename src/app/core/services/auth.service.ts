@@ -9,7 +9,6 @@ import {
   AuthResponse,
   LoginRequest,
   UsuarioCreateRequest,
-  VerificarCuentaResponse,
 } from '../models/auth.model';
 import { JwtPayload } from '../../core/models/jwt-payload.model';
 import { Role, User } from '../../core/models/user';
@@ -26,8 +25,8 @@ export class AuthService {
 
   // ── Constantes ───────────────────────────────────────────────
   private readonly API_URL   = `${environment.apiUrl}/auth`;
-  private readonly TOKEN_KEY = 'rcc_token';
-  private readonly USER_KEY  = 'rcc_user';
+  private readonly TOKEN_KEY = 'token';
+  private readonly USER_KEY  = 'user';
 
   // ── Signals de estado ────────────────────────────────────────
   public token       = signal<string | null>(this.leerStorage(this.TOKEN_KEY));
@@ -45,37 +44,15 @@ export class AuthService {
       .pipe(tap(res => this.saveSession(res.token)));
   }
 
-  // ── Registro ──
-  // EDITADO: ya no inicia sesión. El back crea la cuenta sin verificar y manda un correo con el
-  // enlace de verificación; hasta que se use, el login responde 403. Por eso se ignora el token
-  // que todavía devuelve el registro y la pantalla pide verificar el correo.
-
   registrarUsuario(datos: UsuarioCreateRequest): Observable<AuthResponse> {
     return this.http.post<AuthResponse>(`${this.API_URL}/register/usuario`, datos);
   }
 
-  // ── NUEVO: verificación del correo (endpoint público, destino del enlace del correo) ──
-  // GET /auth/verify-account?token=... → 200 { message } | 400 si el token no existe o venció.
-
-  verificarCuenta(token: string): Observable<VerificarCuentaResponse> {
-    return this.http.get<VerificarCuentaResponse>(`${this.API_URL}/verify-account`, {
-      params: { token },
-    });
-  }
-
-  /**
-   * EDITADO: `destino` permite elegir a dónde ir. Por defecto /login (lo usan los
-   * interceptores cuando el token vence); el "Cerrar sesión" del usuario va a /inicio.
-   */
   logout(destino: string = '/login'): void {
     this.limpiarSesion(); // EDITADO: la limpieza pasó a limpiarSesion()
     this.router.navigate([destino]);
   }
 
-  /**
-   * NUEVO: borra la sesión (token y usuario) SIN navegar. La usan los guards: ellos mismos
-   * redirigen a /login?returnUrl=... y una navegación extra de logout() pisaría esa redirección.
-   */
   limpiarSesion(): void {
     this.borrarStorage(this.TOKEN_KEY);
     this.borrarStorage(this.USER_KEY);
@@ -166,21 +143,14 @@ export class AuthService {
     if (this.esBrowser) localStorage.removeItem(key);
   }
 
-  registrarEmpleado(datos: { username: string; password: string }): Observable<any> {
+  registrarEmpleado(datos: { username: string; email: string; password: string }): Observable<any> {
   return this.http.post('http://localhost:8080/api/v1/auth/empleados', datos);
 }
 
 // Lee el token guardado para saber si el usuario logueado es ADMIN
 esAdmin(): boolean {
-  const token = localStorage.getItem('token');
-  if (!token) return false;
-  try {
-    const payload = JSON.parse(atob(token.split('.')[1]));
-    const rol = payload.rol || payload.role || payload.authorities?.[0] || '';
-    return String(rol).includes('ADMIN');
-  } catch {
-    return false;
-  }
+  const rol = this.userRole();
+  return rol ? String(rol).includes('ADMINISTRADOR') : false;
 }
 
 }

@@ -10,7 +10,7 @@ import { AuthService } from '../../../core/services/auth.service';
 })
 export class Header {
 
-private router = inject(Router);
+  private router = inject(Router);
 
   public authService = inject(AuthService);
 
