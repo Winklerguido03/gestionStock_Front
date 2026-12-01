@@ -1,0 +1,81 @@
+<main>
+
+ <div class="container mt-4">
+
+              <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3 mb-3">
+
+                  <h2>Empleados</h2>
+
+              <!-- Botón Nueva Categoria -->
+              <div class="col-6 col-md-2">
+                   <button class="btn btn-primary fw-semibold w-100" (click)="abrirModalNuevoEmpleado()">
+                        + 
+                   </button>
+              </div>
+
+              </div>
+
+              <div class="table-responsive">
+                @if (cargando()) {
+               <p class="text-center text-muted my-3">Cargando Empleados...</p>
+               } @else if (error()) {
+               <div class="alert alert-danger" role="alert">{{ error() }}</div>
+               } @else if (empleados().length === 0) {
+               <p class="text-center text-muted my-3">No hay empleados registrados todavía.</p>
+               } @else {
+              <table class="table table-striped table-hover table-bordered align-middle">
+
+                  <thead class="table-dark">
+
+                  <tr>
+
+                      <th>id</th>
+                      <th>Nombre</th>
+                      <th>Email</th>
+                      <th class="text-center">Acciones</th>
+
+                  </tr>
+
+                  </thead>
+
+                  <tbody>
+                  @for (e of empleados(); track e.id) {
+                      <tr>
+
+                          <td>{{e.id}}</td>
+
+                          <td>{{ e.username }}</td>
+
+                          <td>{{e.email}}</td>
+
+                          <!-- En <thead> -->
+                
+
+                          <td>
+
+                              <button class="btn btn-warning btn-sm" (click)="abrirEditarEmpleado(e)">
+                                Editar
+                              </button>
+
+                          </td>
+
+                  
+                      </tr>
+                  }
+                  </tbody>
+
+              </table>
+            }
+              </div>
+          </div>
+
+      
+
+</main>
+@if (mostrarModalNuevoEmpleado) {
+  <app-alta-empleados
+    [empleadoEditar]="empleadoSeleccionado"
+    (empleadoCreada)="guardarEmpleado()"
+    (cerrar)="mostrarModalNuevoEmpleado = false"
+  />
+}

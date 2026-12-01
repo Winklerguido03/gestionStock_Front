@@ -101,9 +101,9 @@ export class AuthService {
     if (!payload) return null;
     return {
       id:       payload.id,
-      email:     payload.sub,    // "sub": "grupo@gmail.com"
+      email:    payload.sub,    // "sub": "admin@gmail.com"
       username: payload.sub,
-      role:     payload.rol as Role,    // "rol": "GRUPO"
+      role:     payload.rol as Role,    // "rol": "ADMIN"
     };
   }
 

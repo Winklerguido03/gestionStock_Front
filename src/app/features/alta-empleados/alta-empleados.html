@@ -1,67 +1,56 @@
-<main>
-  <div class="container mt-4" style="max-width: 500px;">
-    <div class="card shadow-sm border-0">
-      <div class="card-header bg-dark text-white">
-        <h4 class="mb-0">Registrar Nuevo Empleado</h4>
+<!-- Ventana Modal Flotante para cargar nuevo empleado -->
+<div class="modal d-block" tabindex="-1" style="background-color: rgba(0, 0, 0, 0.55); z-index: 1065;">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content shadow-lg border-0">
+
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title mb-0">
+          {{ empleadoEditar() ? 'Editar Empleado' : 'Registrar Nuevo Empleado' }}
+        </h5>
+        <button type="button" class="btn-close btn-close-white" (click)="cerrarModalNuevoEmpleado()"></button>
       </div>
 
-      <div class="card-body p-4">
-        @if (mensajeExito()) {
-          <div class="alert alert-success py-2">{{ mensajeExito() }}</div>
-        }
-        @if (mensajeError()) {
-          <div class="alert alert-danger py-2">{{ mensajeError() }}</div>
+      <div class="modal-body">
+        @if (errorNuevoEmpleado) {
+          <div class="alert alert-danger py-2">{{ errorNuevoEmpleado }}</div>
         }
 
-        <div class="mb-3">
-          <label class="form-label fw-bold">Nombre de usuario</label>
-          <input
-            type="text"
-            class="form-control"
-            placeholder="Ej: jperez"
-            [(ngModel)]="username"
-          />
-        </div>
+        <div class="row g-3">
+          <div class="col-12">
+            <label class="form-label fw-bold">Nombre y Apellido</label>
+            <input type="text" class="form-control" placeholder="Ej: Juan Pérez"
+                   [(ngModel)]="nuevoEmpleado.nombre" />
+          </div>
 
-        <div class="mb-3">
-          <label class="form-label fw-bold">Correo electrónico (para iniciar sesión)</label>
-          <input
-            type="email"
-            class="form-control"
-            placeholder="Ej: jperez@distribuidora.com"
-            [(ngModel)]="email"
-          />
-        </div>
+          <div class="col-12">
+            <label class="form-label fw-bold">Correo electrónico</label>
+            <input type="email" class="form-control" placeholder="Ej: jperez@gmail.com"
+                   [(ngModel)]="nuevoEmpleado.email" />
+          </div>
 
-        <div class="mb-3">
-          <label class="form-label fw-bold">Contraseña</label>
-          <input
-            type="password"
-            class="form-control"
-            placeholder="Mínimo 4 caracteres"
-            [(ngModel)]="password"
-          />
+          <div class="col-12">
+            <label class="form-label fw-bold">
+              {{ empleadoEditar() ? 'Nueva contraseña (opcional)' : 'Contraseña inicial' }}
+            </label>
+            <input
+              type="password"
+              class="form-control"
+              [placeholder]="empleadoEditar() ? 'Dejar vacío para mantener la actual' : '********'"
+              [(ngModel)]="nuevoEmpleado.password"
+            />
+          </div>
         </div>
+      </div>
 
-        <div class="mb-4">
-          <label class="form-label fw-bold">Confirmar contraseña</label>
-          <input
-            type="password"
-            class="form-control"
-            placeholder="Repite la contraseña"
-            [(ngModel)]="confirmarPassword"
-          />
-        </div>
-
-        <button
-          type="button"
-          class="btn btn-primary w-100 fw-semibold"
-          [disabled]="guardando()"
-          (click)="registrar()"
-        >
-          {{ guardando() ? 'Registrando...' : 'Crear Cuenta de Empleado' }}
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" (click)="cerrarModalNuevoEmpleado()">
+          Cancelar
+        </button>
+        <button type="button" class="btn btn-primary" [disabled]="guardandoEmpleado" (click)="guardarNuevoEmpleado()">
+          {{ guardandoEmpleado ? 'Guardando...' : 'Guardar Empleado' }}
         </button>
       </div>
+
     </div>
   </div>
-</main>
+</div>

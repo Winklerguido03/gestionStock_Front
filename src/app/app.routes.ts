@@ -35,7 +35,7 @@ export const routes: Routes = [
   {
   path: 'empleados',
   canActivate: [authGuard],
-  loadComponent: () => import('./features/alta-empleados/alta-empleados').then((m) => m.AltaEmpleados),
+  loadComponent: () => import('./features/empleados/empleados').then((m) => m.Empleados),
   },
   {
     path: '**', // Cualquier ruta inventada redirige al login
