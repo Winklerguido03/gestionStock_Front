@@ -32,6 +32,7 @@ export const routes: Routes = [
   canActivate: [authGuard],
   loadComponent: () => import('./features/historial/historial').then((m) => m.Historial),
   },
+  
   {
     path: '**', // Cualquier ruta inventada redirige al login
     redirectTo: 'login',

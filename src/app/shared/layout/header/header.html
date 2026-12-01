@@ -6,6 +6,9 @@
         <a class="navbar-brand fw-bold" routerLink="/categorias">CATEGORIAS</a>
         <a class="navbar-brand fw-bold" routerLink="/proveedores">PROVEEDORES</a>
         <a class="navbar-brand fw-bold" routerLink="/historial">HISTORIAL MOVIMIENTOS</a>
+        @if (authService.esAdmin()) {
+        <a class="nav-link text-light" routerLink="/empleados" routerLinkActive="active">Empleados</a>
+        }
       </nav>
       <button class="btn btn-outline-danger btn-sm fw-semibold" (click)="cerrarSesion()">
       Cerrar sesión

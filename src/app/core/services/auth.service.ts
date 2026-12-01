@@ -165,4 +165,22 @@ export class AuthService {
   private borrarStorage(key: string): void {
     if (this.esBrowser) localStorage.removeItem(key);
   }
+
+  registrarEmpleado(datos: { username: string; password: string }): Observable<any> {
+  return this.http.post('http://localhost:8080/api/v1/auth/empleados', datos);
+}
+
+// Lee el token guardado para saber si el usuario logueado es ADMIN
+esAdmin(): boolean {
+  const token = localStorage.getItem('token');
+  if (!token) return false;
+  try {
+    const payload = JSON.parse(atob(token.split('.')[1]));
+    const rol = payload.rol || payload.role || payload.authorities?.[0] || '';
+    return String(rol).includes('ADMIN');
+  } catch {
+    return false;
+  }
+}
+
 }
