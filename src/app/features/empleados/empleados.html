@@ -57,6 +57,10 @@
                                 Editar
                               </button>
 
+                              <button class="btn btn-danger btn-sm" (click)="abrirModalEliminar(e)">
+                                 Eliminar
+                              </button>
+
                           </td>
 
                   
@@ -75,7 +79,18 @@
 @if (mostrarModalNuevoEmpleado) {
   <app-alta-empleados
     [empleadoEditar]="empleadoSeleccionado"
-    (empleadoCreada)="guardarEmpleado()"
+    (empleadoCreado)="guardarNuevoEmpleado()"
     (cerrar)="mostrarModalNuevoEmpleado = false"
+  />
+}
+
+@if (empleadoAEliminar) {
+  <app-confirmar-eliminacion
+    titulo="Eliminar Empleado"
+    [mensaje]="'¿Seguro que deseas eliminar el empleado ' + empleadoAEliminar.username + '?'"
+    [eliminando]="eliminando()"
+    [error]="errorEliminacion()"
+    (confirmar)="confirmarEliminacion()"
+    (cancelar)="cerrarModalEliminar()"
   />
 }

@@ -33,4 +33,8 @@ actualizarProveedor(id: number, proveedor: any): Observable<Proveedor> {
   return this.http.put<Proveedor>(`${this.apiUrl}/${id}`, proveedor);
 }
 
+eliminarProveedor(id: number): Observable<any> {
+  return this.http.delete(`${this.apiUrl}/${id}`);
+}
+
 }

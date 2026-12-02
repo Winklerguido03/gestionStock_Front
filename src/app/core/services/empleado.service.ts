@@ -15,12 +15,16 @@ private http = inject(HttpClient);
     return this.http.get<User[]>(this.apiUrl);
   }
 
-  crearEmpleado(empleados: { nombreEmpleado: string,email:string, password:string}): Observable<User> {
+  crearEmpleado(empleados: { username: string, email:string, password:string}): Observable<User> {
     return this.http.post<User>(this.apiUrl, empleados);
   }
 
-  actualizarEmpleados(id: number, empleados: { nombreEmpleado: string ,email:string,password?:string}): Observable<User> {
+  actualizarEmpleados(id: number, empleados: { username: string ,email:string,password?:string}): Observable<User> {
   return this.http.put<User>(`${this.apiUrl}/${id}`, empleados);
+}
+
+eliminarEmpleado(id: number): Observable<any> {
+  return this.http.delete(`${this.apiUrl}/${id}`);
 }
 
 }

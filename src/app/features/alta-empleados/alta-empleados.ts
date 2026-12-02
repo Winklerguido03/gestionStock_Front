@@ -1,4 +1,4 @@
-import { Component, inject, input, OnInit, output, signal } from '@angular/core';
+import { Component, inject, input, OnInit, output, Signal, signal } from '@angular/core';
 import { AuthService } from '../../core/services/auth.service';
 import { FormsModule } from '@angular/forms';
 import { EmpleadoService } from '../../core/services/empleado.service';
@@ -21,11 +21,11 @@ export class AltaEmpleados implements OnInit{
    empleadoCreado = output<User>();
    cerrar = output<void>();
  
-   guardandoEmpleado: boolean = false;
-   errorNuevoEmpleado: string = '';
+   guardandoEmpleado = signal<boolean>(false);
+   errorNuevoEmpleado = signal<string> ('');
  
    nuevoEmpleado = {
-     nombre: '',
+     username: '',
      email: '',
      password: '',
    };
@@ -34,7 +34,7 @@ export class AltaEmpleados implements OnInit{
      const e = this.empleadoEditar();
      if (e) {
        this.nuevoEmpleado = {
-         nombre: e.username || '',
+         username: e.username || '',
          email: e.email || '',
          password: '',
        };
@@ -46,45 +46,44 @@ export class AltaEmpleados implements OnInit{
    }
  
    guardarNuevoEmpleado(): void {
-     const nombreEmpleado = this.nuevoEmpleado.nombre.trim();
+     const username = this.nuevoEmpleado.username.trim();
      const email = this.nuevoEmpleado.email.trim();
      const password = this.nuevoEmpleado.password;
      const editar = this.empleadoEditar();
-     if (!nombreEmpleado || !email) {
-       this.errorNuevoEmpleado = 'Ingresa el nombre y el email';
+     if (!username || !email) {
+       this.errorNuevoEmpleado.set('Ingresa el nombre y el email');
        return;
      }
 
      // Si estamos CREANDO, la contraseña es obligatoria
     if (!editar && (!password || password.length < 4)) {
-      this.errorNuevoEmpleado = 'Ingresa una contraseña de al menos 4 caracteres.';
+      this.errorNuevoEmpleado.set('Ingresa una contraseña de al menos 4 caracteres.');
       return;
     }
 
     // Si estamos EDITANDO y escribió algo en contraseña, validar mínimo 4 caracteres
     if (editar && password && password.length < 4) {
-      this.errorNuevoEmpleado = 'La nueva contraseña debe tener al menos 4 caracteres.';
+      this.errorNuevoEmpleado.set('La nueva contraseña debe tener al menos 4 caracteres.');
       return;
     }
  
-     this.guardandoEmpleado = true;
-     this.errorNuevoEmpleado = '';
+     this.guardandoEmpleado.set(true);
+     this.errorNuevoEmpleado.set('');
  
-     const payload = {nombreEmpleado,email,password};
+     const payload = {username,email,password};
  
-     const e = this.empleadoEditar();
-     const peticion$ = e
-       ? this.empleadoService.actualizarEmpleados(e.id, payload)
+     const peticion$ = editar
+       ? this.empleadoService.actualizarEmpleados(editar.id, payload)
        : this.empleadoService.crearEmpleado(payload);
  
      peticion$.subscribe({
        next: (respuesta) => {
-         this.guardandoEmpleado = false;
+         this.guardandoEmpleado.set(false);
          this.empleadoCreado.emit(respuesta);
        },
        error: (err) => {
-         this.guardandoEmpleado = false;
-         this.errorNuevoEmpleado = err.error?.message || 'Error al guardar empleado.';
+         this.guardandoEmpleado.set(false);
+         this.errorNuevoEmpleado.set(err.error?.message || 'Error al guardar empleado.');
        },
      });
    }

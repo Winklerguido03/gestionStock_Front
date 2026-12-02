@@ -2,10 +2,11 @@ import { Component, inject, OnInit, output, signal } from '@angular/core';
 import { Proveedor } from '../../core/models/proveedor';
 import { ProveedorService } from '../../core/services/proveedor.service';
 import { RegistrarProveedor } from '../registrar-proveedor/registrar-proveedor';
+import { ConfirmarEliminacion } from '../confirmar-eliminacion/confirmar-eliminacion';
 
 @Component({
   selector: 'app-proveedores',
-  imports: [RegistrarProveedor],
+  imports: [RegistrarProveedor, ConfirmarEliminacion],
   templateUrl: './proveedores.html',
   styleUrl: './proveedores.css',
 })
@@ -54,5 +55,57 @@ export class Proveedores implements OnInit{
     this.proveedorSeleccionado = null;
     this.cargarProveedores(); // Refresca la tabla con los cambios
   }
+
+  eliminarProveedor(prov: Proveedor): void {
+  if (!confirm(`¿Seguro que deseas eliminar "${prov.idProveedor}"?`)) {
+    return;
+  }
+
+  this.error.set(null);
+  this.proveedorService.eliminarProveedor(prov.idProveedor).subscribe({
+    next: () => {
+      this.cargarProveedores(); // Refresca la tabla al instante
+    },
+    error: (err) => {
+      // Muestra el mensaje exacto del backend ("No se puede eliminar... tiene productos asociados")
+      this.error.set(err.error?.message || 'Error al eliminar el proveedor.');
+    },
+  });
+}
+
+//MODAL ELIMINAR
+proveedorAEliminar: Proveedor | null = null;
+eliminando = signal<boolean>(false);
+errorEliminacion = signal<string | null>(null);
+
+abrirModalEliminar(prov: Proveedor): void {
+  this.proveedorAEliminar = prov;
+  this.errorEliminacion.set(null);
+}
+
+cerrarModalEliminar(): void {
+  this.proveedorAEliminar = null;
+  this.errorEliminacion.set(null);
+}
+
+confirmarEliminacion(): void {
+  if (!this.proveedorAEliminar) return;
+
+  this.eliminando.set(true);
+  this.errorEliminacion.set(null);
+
+  this.proveedorService.eliminarProveedor(this.proveedorAEliminar.idProveedor).subscribe({
+    next: () => {
+      this.eliminando.set(false);
+      this.cerrarModalEliminar();
+      this.cargarProveedores(); // Refresca la tabla
+    },
+    error: (err) => {
+      this.eliminando.set(false);
+      // Muestra el error adentro del modal si tiene productos asociados
+      this.errorEliminacion.set(err.error?.message || 'Error al eliminar el proveedor');
+    },
+  });
+}
 
 }

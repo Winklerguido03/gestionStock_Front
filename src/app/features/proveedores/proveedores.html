@@ -61,6 +61,10 @@
                                       Editar
                               </button>
 
+                              <button class="btn btn-danger btn-sm" (click)="eliminarProveedor(prov)">
+                                Eliminar
+                              </button>
+
                           </td>
 
                   
@@ -80,6 +84,17 @@
        (cerrar)="mostrarModalNuevoProveedor = false"
     />
   }
+
+  @if (proveedorAEliminar) {
+  <app-confirmar-eliminacion
+    titulo="Eliminar Proveedor"
+    [mensaje]="'¿Seguro que deseas eliminar el proveedor ' + proveedorAEliminar.nombreProveedor + '?'"
+    [eliminando]="eliminando()"
+    [error]="errorEliminacion()"
+    (confirmar)="confirmarEliminacion()"
+    (cancelar)="cerrarModalEliminar()"
+  />
+}
 
 </main>
 

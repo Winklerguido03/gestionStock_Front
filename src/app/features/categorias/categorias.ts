@@ -3,10 +3,11 @@ import { CategoriaService } from '../../core/services/categoria.service';
 import { Categoria } from '../../core/models/categoria';
 import { FormsModule } from '@angular/forms';
 import { RegistrarCategoria } from '../registrar-categoria/registrar-categoria';
+import { ConfirmarEliminacion } from '../confirmar-eliminacion/confirmar-eliminacion';
 
 @Component({
   selector: 'app-categorias',
-  imports: [FormsModule, RegistrarCategoria],
+  imports: [FormsModule, RegistrarCategoria, ConfirmarEliminacion],
   templateUrl: './categorias.html',
   styleUrl: './categorias.css',
 })
@@ -97,5 +98,56 @@ guardarNuevaCategoria(): void {
   });
 }
 
+eliminarCategoria(cat: Categoria): void {
+  if (!confirm(`¿Seguro que deseas eliminar "${cat.nombreCategoria}"?`)) {
+    return;
+  }
+
+  this.error.set(null);
+  this.categoriaService.eliminarCategoria(cat.idCategoria).subscribe({
+    next: () => {
+      this.cargarCategorias(); // Refresca la tabla al instante
+    },
+    error: (err) => {
+      // Muestra el mensaje exacto del backend ("No se puede eliminar... tiene productos asociados")
+      this.error.set(err.error?.message || 'Error al eliminar la categoría.');
+    },
+  });
+}
+
+// MODAL ELIMINAR
+categoriaAEliminar: Categoria | null = null;
+eliminando = signal<boolean>(false);
+errorEliminacion = signal<string | null>(null);
+
+abrirModalEliminar(cat: Categoria): void {
+  this.categoriaAEliminar = cat;
+  this.errorEliminacion.set(null);
+}
+
+cerrarModalEliminar(): void {
+  this.categoriaAEliminar = null;
+  this.errorEliminacion.set(null);
+}
+
+confirmarEliminacion(): void {
+  if (!this.categoriaAEliminar) return;
+
+  this.eliminando.set(true);
+  this.errorEliminacion.set(null);
+
+  this.categoriaService.eliminarCategoria(this.categoriaAEliminar.idCategoria).subscribe({
+    next: () => {
+      this.eliminando.set(false);
+      this.cerrarModalEliminar();
+      this.cargarCategorias(); // Refresca la tabla
+    },
+    error: (err) => {
+      this.eliminando.set(false);
+      // Muestra el error adentro del modal si tiene productos asociados
+      this.errorEliminacion.set(err.error?.message || 'Error al eliminar la categoría.');
+    },
+  });
+}
 
 }

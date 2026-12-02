@@ -1,0 +1,28 @@
+<div class="modal d-block" tabindex="-1" style="background-color: rgba(0, 0, 0, 0.55); z-index: 1070;">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content shadow-lg border-0">
+
+      <div class="modal-header bg-danger text-white">
+        <h5 class="modal-title mb-0">{{ titulo() }}</h5>
+        <button type="button" class="btn-close btn-close-white" [disabled]="eliminando()" (click)="cancelar.emit()"></button>
+      </div>
+
+      <div class="modal-body">
+        @if (error()) {
+          <div class="alert alert-danger py-2 mb-3">{{ error() }}</div>
+        }
+        <p class="mb-0 fs-6">{{ mensaje() }}</p>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" [disabled]="eliminando()" (click)="cancelar.emit()">
+          Cancelar
+        </button>
+        <button type="button" class="btn btn-danger fw-semibold" [disabled]="eliminando()" (click)="confirmar.emit()">
+          {{ eliminando() ? 'Eliminando...' : 'Sí, eliminar' }}
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>

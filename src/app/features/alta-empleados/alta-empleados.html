@@ -11,15 +11,15 @@
       </div>
 
       <div class="modal-body">
-        @if (errorNuevoEmpleado) {
-          <div class="alert alert-danger py-2">{{ errorNuevoEmpleado }}</div>
+        @if (errorNuevoEmpleado()) {
+          <div class="alert alert-danger py-2">{{ errorNuevoEmpleado() }}</div>
         }
 
         <div class="row g-3">
           <div class="col-12">
             <label class="form-label fw-bold">Nombre y Apellido</label>
             <input type="text" class="form-control" placeholder="Ej: Juan Pérez"
-                   [(ngModel)]="nuevoEmpleado.nombre" />
+                   [(ngModel)]="nuevoEmpleado.username" />
           </div>
 
           <div class="col-12">
@@ -46,11 +46,10 @@
         <button type="button" class="btn btn-outline-secondary" (click)="cerrarModalNuevoEmpleado()">
           Cancelar
         </button>
-        <button type="button" class="btn btn-primary" [disabled]="guardandoEmpleado" (click)="guardarNuevoEmpleado()">
-          {{ guardandoEmpleado ? 'Guardando...' : 'Guardar Empleado' }}
+        <button type="button" class="btn btn-primary" [disabled]="guardandoEmpleado()" (click)="guardarNuevoEmpleado()">
+          {{ guardandoEmpleado() ? 'Guardando...' : 'Guardar Empleado' }}
         </button>
       </div>
-
     </div>
   </div>
 </div>
