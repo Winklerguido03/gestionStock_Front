@@ -1,0 +1,46 @@
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&display=swap');
+
+.empleados-page {
+  display: flex;
+  flex-direction: column;
+  background-color: #f0f2f5;
+  min-height: 88vh;
+}
+
+.empleados-page h2,
+.empleados-page .btn {
+  font-family: 'Oswald', sans-serif;
+}
+
+.empleados-table th,
+.empleados-table td {
+  white-space: nowrap;
+}
+
+.empleados-table tbody tr td {
+  background-color: #cecece;
+}
+
+.empleado-card {
+  background-color: #cecece;
+  border: 1px solid #dee2e6;
+  border-radius: 10px;
+}
+
+.btn-acento {
+  background-color: #f2c94c;
+  border: 1px solid #d4ab2c;
+  color: #212529;
+}
+
+.btn-acento:hover {
+  background-color: #212529;
+  border-color: #212529;
+  color: #f8f9fa;
+}
+
+@media (max-width: 767.98px) {
+  .empleados-page h2 {
+    text-align: center;
+  }
+}
