@@ -1,7 +1,7 @@
-<main>
-  <div class="container mt-4">
-    <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3 mb-3">
-      <h2>Historial de Movimientos</h2>
+<main class="historial-page">
+  <div class="container py-3 py-md-4">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-3">
+      <h2 class="mb-0 fw-bold">HISTORIAL DE MOVIMIENTOS</h2>
 
       <div class="col-12 col-md-3">
         <select
@@ -16,15 +16,16 @@
       </div>
     </div>
 
-    <div class="table-responsive">
-      @if (cargando()) {
-        <p class="text-center text-muted my-3">Cargando movimientos...</p>
-      } @else if (error()) {
-        <div class="alert alert-danger" role="alert">{{ error() }}</div>
-      } @else if (movimientosFiltrados().length === 0) {
-        <p class="text-center text-muted my-3">No hay movimientos registrados.</p>
-      } @else {
-        <table class="table table-striped table-hover table-bordered align-middle">
+    @if (cargando()) {
+      <p class="text-center text-muted my-4">Cargando historial...</p>
+    } @else if (error()) {
+      <div class="alert alert-danger" role="alert">{{ error() }}</div>
+    } @else if (movimientosFiltrados().length === 0) {
+      <p class="text-center text-muted my-4">No hay historial registrados.</p>
+    } @else {
+      <!-- ESCRITORIO (>= 768px): Tabla -->
+      <div class="d-none d-md-block table-responsive shadow-sm rounded">
+        <table class="table table-hover table-bordered align-middle mb-0 historial-table">
           <thead class="table-dark">
             <tr>
               <th>#</th>
@@ -36,7 +37,7 @@
             </tr>
           </thead>
           <tbody>
-            @for (mov of movimientosFiltrados(); track $index) {
+            @for (mov of movimientosFiltrados(); track mov.idMovimiento ?? $index) {
               <tr>
                 <td>{{ mov.idMovimiento }}</td>
                 <td>{{ mov.fecha | date: 'dd/MM/yyyy' }}</td>
@@ -50,7 +51,11 @@
                   </span>
                 </td>
                 <td class="fw-semibold">{{ mov.nombreProducto }}</td>
-                <td class="text-center fw-bold">
+                <td
+                  class="text-center fw-bold"
+                  [class.text-success]="mov.tipo === 'INGRESO'"
+                  [class.text-danger]="mov.tipo === 'EGRESO'"
+                >
                   {{ mov.tipo === 'INGRESO' ? '+' : '-' }}{{ mov.cantidad }} u.
                 </td>
                 <td>{{ mov.nombreUsuario }}</td>
@@ -58,7 +63,41 @@
             }
           </tbody>
         </table>
-      }
-    </div>
+      </div>
+
+      <!-- MÓVIL (< 768px): Una tarjeta por movimiento -->
+      <div class="d-block d-md-none">
+        @for (mov of movimientosFiltrados(); track mov.idMovimiento ?? $index) {
+          <div class="card historial-card shadow-sm mb-3">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                <div>
+                  <span class="text-muted small">#{{ mov.idMovimiento }} · {{ mov.fecha | date: 'dd/MM/yyyy' }}</span>
+                  <h3 class="h6 fw-bold mb-0">{{ mov.nombreProducto }}</h3>
+                </div>
+                <span
+                  class="badge"
+                  [class.bg-success]="mov.tipo === 'INGRESO'"
+                  [class.bg-danger]="mov.tipo === 'EGRESO'"
+                >
+                  {{ mov.tipo }}
+                </span>
+              </div>
+
+              <div class="d-flex justify-content-between align-items-center border-top pt-2 small">
+                <span><strong>Responsable:</strong> {{ mov.nombreUsuario }}</span>
+                <span
+                  class="fw-bold fs-6"
+                  [class.text-success]="mov.tipo === 'INGRESO'"
+                  [class.text-danger]="mov.tipo === 'EGRESO'"
+                >
+                  {{ mov.tipo === 'INGRESO' ? '+' : '-' }}{{ mov.cantidad }} u.
+                </span>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    }
   </div>
 </main>

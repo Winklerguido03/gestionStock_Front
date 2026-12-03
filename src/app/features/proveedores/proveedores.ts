@@ -3,10 +3,11 @@ import { Proveedor } from '../../core/models/proveedor';
 import { ProveedorService } from '../../core/services/proveedor.service';
 import { RegistrarProveedor } from '../registrar-proveedor/registrar-proveedor';
 import { ConfirmarEliminacion } from '../confirmar-eliminacion/confirmar-eliminacion';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-proveedores',
-  imports: [RegistrarProveedor, ConfirmarEliminacion],
+  imports: [RegistrarProveedor, ConfirmarEliminacion,FormsModule],
   templateUrl: './proveedores.html',
   styleUrl: './proveedores.css',
 })

@@ -8,7 +8,7 @@
         class="btn btn-acento fw-semibold px-3"
         (click)="abrirModalNuevoProveedor()"
       >
-        + Nuevo
+        + Nuevo Proveedor
       </button>
     </div>
 
@@ -104,3 +104,22 @@
     }
   </div>
 </main>
+
+@if (mostrarModalNuevoProveedor) {
+  <app-registrar-proveedor
+    [proveedorEditar]="proveedorSeleccionado"
+    (proveedorCreado)="guardarProveedor()"
+    (cerrar)="mostrarModalNuevoProveedor = false"
+  />
+}
+
+@if (proveedorAEliminar) {
+  <app-confirmar-eliminacion
+    titulo="Eliminar Proveedor"
+    [mensaje]="'¿Seguro que deseas eliminar el proveedor ' + proveedorAEliminar.nombreProveedor + '?'"
+    [eliminando]="eliminando()"
+    [error]="errorEliminacion()"
+    (confirmar)="confirmarEliminacion()"
+    (cancelar)="cerrarModalEliminar()"
+  />
+}

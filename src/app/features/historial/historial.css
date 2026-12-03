@@ -1,0 +1,33 @@
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&display=swap');
+
+.historial-page {
+  display: flex;
+  flex-direction: column;
+  background-color: #f0f2f5;
+  min-height: 88vh;
+}
+
+.historial-page h2 {
+  font-family: 'Oswald', sans-serif;
+}
+
+.historial-table th,
+.historial-table td {
+  white-space: nowrap;
+}
+
+.historial-table tbody tr td {
+  background-color: #cecece;
+}
+
+.historial-card {
+  background-color: #cecece;
+  border: 1px solid #dee2e6;
+  border-radius: 10px;
+}
+
+@media (max-width: 767.98px) {
+  .historial-page h2 {
+    text-align: center;
+  }
+}
