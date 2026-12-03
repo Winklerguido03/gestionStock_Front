@@ -1,0 +1,64 @@
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&display=swap');
+
+.proveedores-page {
+  display: flex;
+  flex-direction: column;
+  background-color: #f0f2f5;
+  min-height: 88vh;
+}
+
+.proveedores-page h2,
+.proveedores-page .btn {
+  font-family: 'Oswald', sans-serif;
+}
+
+.proveedores-table tbody tr td {
+  background-color: #cecece;
+  white-space: nowrap;
+}
+
+.proveedores-card {
+  background-color: #ffffff;
+  border: 1px solid #dee2e6;
+  border-radius: 10px;
+}
+
+.btn-acento {
+  background-color: #f2c94c;
+  border: 1px solid #d4ab2c;
+  color: #212529;
+}
+
+.btn-acento:hover {
+  background-color: #212529;
+  border-color: #212529;
+  color: #f8f9fa;
+}
+
+.btn-limpiar {
+  background-color: #ffffff;
+  border: 1px solid #6c757d;
+  color: #212529;
+}
+
+.btn-limpiar:hover {
+  background-color: #6c757d;
+  color: #ffffff;
+}
+
+.btn-editar {
+  background-color: #ffc107;
+  border-color: #ffc107;
+  color: #212529;
+}
+
+.btn-editar:hover {
+  background-color: #e0a800;
+  color: #212529;
+}
+
+@media (max-width: 767.98px) {
+  .proveedores-page h2 {
+    text-align: center;
+  }
+}

@@ -1,102 +1,106 @@
-<main>
+<main class="proveedores-page">
+  <div class="container py-3 py-md-4">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 mb-3">
+      <h2 class="mb-0 fw-bold">PROVEEDORES</h2>
 
- <div class="container mt-4">
+      <button
+        type="button"
+        class="btn btn-acento fw-semibold px-3"
+        (click)="abrirModalNuevoProveedor()"
+      >
+        + Nuevo
+      </button>
+    </div>
 
-              <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3 mb-3">
-
-                  <h2>Proveedores</h2>
-
-              <!-- Botón Nuevo Proveedor -->
-              <div class="col-6 col-md-2">
-                   <button class="btn btn-primary fw-semibold w-100" (click)="abrirModalNuevoProveedor()">
-                        + 
-                   </button>
-              </div>
-
-              </div>
-
-              <div class="table-responsive">
-                @if (cargando()) {
-               <p class="text-center text-muted my-3">Cargando proveedores...</p>
-               } @else if (error()) {
-               <div class="alert alert-danger" role="alert">{{ error() }}</div>
-               } @else if (proveedores().length === 0) {
-               <p class="text-center text-muted my-3">No hay proveedores registrados todavía.</p>
-               } @else {
-              <table class="table table-striped table-hover table-bordered align-middle">
-
-                  <thead class="table-dark">
-
-                  <tr>
-
-                      <th>id</th>
-                      <th>Nombre</th>
-                      <th>Telefono</th>
-                      <th>Email</th>
-                      <th>Dirección</th>
-                      <th class="text-center">Acciones</th>
-
-                  </tr>
-
-                  </thead>
-
-                  <tbody>
-                  @for (prov of proveedores(); track prov.idProveedor) {
-                      <tr>
-
-                          <td>{{prov.idProveedor}}</td>
-
-                          <td>{{ prov.nombreProveedor }}</td>
-
-                          <td>{{ prov.telefono }}</td>
-
-                          <td>{{ prov.email }}</td>
-
-                          <td>{{prov.direccion}}</td>
-                
-
-                          <td>
-
-                              <button class="btn btn-warning btn-sm" (click)="abrirEditarProveedor(prov)">
-                                      Editar
-                              </button>
-
-                              <button class="btn btn-danger btn-sm" (click)="abrirModalEliminar(prov)">
-                                Eliminar
-                              </button>
-
-                          </td>
-
-                  
-                      </tr>
-                  }
-                  </tbody>
-
-              </table>
+    <!-- Estados de carga / error / vacío -->
+    @if (cargando()) {
+      <p class="text-center text-muted my-4">Cargando proveedores...</p>
+    } @else if (error()) {
+      <div class="alert alert-danger" role="alert">{{ error() }}</div>
+    } @else if (proveedores().length === 0) {
+      <p class="text-center text-muted my-4">No hay proveedores registrados todavía.</p>
+    } @else {
+      <!-- ESCRITORIO (>= 768px): Tabla -->
+      <div class="d-none d-md-block table-responsive shadow-sm rounded">
+        <table class="table table-hover table-bordered align-middle mb-0 proveedores-table">
+          <thead class="table-dark">
+            <tr>
+              <th>ID</th>
+              <th>Nombre</th>
+              <th>Teléfono</th>
+              <th>Email</th>
+              <th>Dirección</th>
+              <th class="text-center">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (prov of proveedores(); track prov.idProveedor) {
+              <tr>
+                <td>{{ prov.idProveedor }}</td>
+                <td class="fw-semibold">{{ prov.nombreProveedor }}</td>
+                <td>{{ prov.telefono }}</td>
+                <td>{{ prov.email }}</td>
+                <td>{{ prov.direccion }}</td>
+                <td class="text-center">
+                  <div class="d-inline-flex flex-wrap justify-content-center gap-1">
+                    <button
+                      type="button"
+                      class="btn btn-warning btn-sm"
+                      (click)="abrirEditarProveedor(prov)"
+                    >
+                      Editar
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn-danger btn-sm"
+                      (click)="abrirModalEliminar(prov)"
+                    >
+                      Eliminar
+                    </button>
+                  </div>
+                </td>
+              </tr>
             }
+          </tbody>
+        </table>
+      </div>
+
+      <!-- MÓVIL (< 768px): Una tarjeta por proveedor -->
+      <div class="d-block d-md-none">
+        @for (prov of proveedores(); track prov.idProveedor) {
+          <div class="card proveedores-card shadow-sm mb-3">
+            <div class="card-body">
+              <div class="mb-2">
+                <span class="text-muted small">#{{ prov.idProveedor }}</span>
+                <h3 class="h6 fw-bold mb-1">{{ prov.nombreProveedor }}</h3>
               </div>
+
+              <div class="small mb-3">
+                <div><strong>Teléfono:</strong> {{ prov.telefono }}</div>
+                <div><strong>Email:</strong> {{ prov.email }}</div>
+                <div><strong>Dirección:</strong> {{ prov.direccion }}</div>
+              </div>
+
+              <div class="d-flex gap-2">
+                <button
+                  type="button"
+                  class="btn btn-warning btn-sm flex-fill"
+                  (click)="abrirEditarProveedor(prov)"
+                >
+                  Editar
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-danger btn-sm flex-fill"
+                  (click)="abrirModalEliminar(prov)"
+                >
+                  Eliminar
+                </button>
+              </div>
+            </div>
           </div>
-
-@if (mostrarModalNuevoProveedor) {
-    <app-registrar-proveedor
-       [proveedorEditar]="proveedorSeleccionado"
-       (proveedorCreado)="guardarProveedor()"
-       (cerrar)="mostrarModalNuevoProveedor = false"
-    />
-  }
-
-  @if (proveedorAEliminar) {
-  <app-confirmar-eliminacion
-    titulo="Eliminar Proveedor"
-    [mensaje]="'¿Seguro que deseas eliminar el proveedor ' + proveedorAEliminar.nombreProveedor + '?'"
-    [eliminando]="eliminando()"
-    [error]="errorEliminacion()"
-    (confirmar)="confirmarEliminacion()"
-    (cancelar)="cerrarModalEliminar()"
-  />
-}
-
+        }
+      </div>
+    }
+  </div>
 </main>
-
-  
-
