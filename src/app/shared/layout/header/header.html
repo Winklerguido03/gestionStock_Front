@@ -1,16 +1,54 @@
-<header>
-      <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm px-4">
-        <a class="navbar-brand fw-bold" routerLink="/inicio">
-          <i class="bi bi-box-seam me-2"></i> DISTRIBUIDORA
-        </a>
-        <a class="navbar-brand fw-bold" routerLink="/categorias">CATEGORIAS</a>
-        <a class="navbar-brand fw-bold" routerLink="/proveedores">PROVEEDORES</a>
-        <a class="navbar-brand fw-bold" routerLink="/historial">HISTORIAL MOVIMIENTOS</a>
-        @if (authService.esAdmin()) {
-        <a class="navbar-brand fw-bold" routerLink="/empleados">EMPLEADOS</a>
-        }
-      </nav>
-      <button class="btn btn-outline-danger btn-sm fw-semibold" (click)="cerrarSesion()">
-      Cerrar sesión
+<header class="app-header sticky-top shadow-sm">
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark px-3 px-lg-4">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold" routerLink="/inicio">
+        <i class="bi bi-box-seam me-2"></i>DISTRIBUIDORA
+      </a>
+
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#menuHeader"
+        aria-controls="menuHeader"
+        aria-expanded="false"
+        aria-label="Alternar navegación"
+      >
+        <span class="navbar-toggler-icon"></span>
       </button>
-    </header>
+
+      <div class="collapse navbar-collapse" id="menuHeader">
+        <ul class="navbar-nav me-auto align-items-lg-center gap-lg-1">
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/categorias" routerLinkActive="active">
+              CATEGORIAS
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/proveedores" routerLinkActive="active">
+              PROVEEDORES
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/historial" routerLinkActive="active">
+              HISTORIAL MOVIMIENTOS
+            </a>
+          </li>
+           @if (authService.esAdmin()) {
+            <li class="nav-item">
+              <a class="nav-link" routerLink="/empleados" routerLinkActive="active">EMPLEADOS</a>
+            </li>
+          }
+        </ul>
+
+        <button
+          type="button"
+          class="btn btn-outline-danger btn-sm fw-semibold logout-btn"
+          (click)="cerrarSesion()"
+        >
+          Cerrar sesión
+        </button>
+      </div>
+    </div>
+  </nav>
+</header>
