@@ -1,93 +1,86 @@
-@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&display=swap');
 
-.navbar{
-    background-color:#f2c94c !important;
+.productos-page {
+  display: flex;
+  flex-direction: column;
+  background-color: #f0f2f5;
+  min-height: 88vh;
 }
 
-.navbar-brand{
-    color:black;
+.productos-page h2,
+.productos-page .btn {
+  font-family: 'Oswald', sans-serif;
 }
 
-.nav-item{
-   font-family:'Oswald',sans-serif;
+.productos-table tbody tr td {
+  background-color: #cecece;
+  white-space: nowrap;
 }
 
-.nav-item:hover{
-   background-color:#f0f2f5;
+.producto-card {
+  background-color: #ffffff;
+  border: 1px solid #dee2e6;
+  border-radius: 10px;
 }
 
-.btnLogin{
-   text-decoration:none;
-   font-family:'Oswald',sans-serif;
-   padding:10px;
-   border:1px solid rgba(0,0,0, 0.65);
-   background-color:#f2c94c;
-   color:rgba(0,0,0, 0.65);
-   display:inline-block;
+.btn-acento {
+  background-color: #f2c94c;
+  border: 1px solid #d4ab2c;
+  color: #212529;
 }
 
-.btnLogin:hover{
-    background-color: #f0f2f5;
-    border:1px solid black;
-    color: black;
+.btn-acento:hover {
+  background-color: #212529;
+  border-color: #212529;
+  color: #f8f9fa;
 }
 
-main{
-    display: flex;
-    flex-direction: column;
-    background-color: #f0f2f5;
-    min-height: 88vh;
+.btn-limpiar {
+  background-color: #ffffff;
+  border: 1px solid #6c757d;
+  color: #212529;
 }
 
-main div div a{
-    background-color:orange !important;
-    border:1px solid orange !important;
+.btn-limpiar:hover {
+  background-color: #6c757d;
+  color: #ffffff;
 }
 
-
-.botonesIngresoEgreso{
-        display:flex;
-        gap:10px;
-        flex-wrap:wrap;
-        justify-content:flex-end;
+.btn-ingreso {
+  background-color: #198754;
+  border-color: #198754;
+  color: #ffffff;
 }
 
-tbody tr td{
-    background-color:#d6d6d6 !important;
+.btn-ingreso:hover {
+  background-color: #157347;
+  color: #ffffff;
 }
 
-.btn{
-    text-decoration:none;
-    font-family:'Oswald',sans-serif;
-    padding:10px;
-    border:1px solid #f2c94c !important;
-    background-color:#f2c94c !important;
-    color:rgba(0,0,0, 0.65) !important;
-    display:inline-block;
+.btn-egreso {
+  background-color: #dc3545;
+  border-color: #dc3545;
+  color: #ffffff;
 }
 
-.btn:hover{
-    background-color: #212529 !important;
-    border:1px solid black !important;
-    color: #f0f2f5 !important;
+.btn-egreso:hover:not(:disabled) {
+  background-color: #bb2d3b;
+  color: #ffffff;
 }
 
-@media (max-width:768px){
+.btn-editar {
+  background-color: #ffc107;
+  border-color: #ffc107;
+  color: #212529;
+}
 
-    h2{
-        text-align:center;
-    }
+.btn-editar:hover {
+  background-color: #e0a800;
+  color: #212529;
+}
 
-    .botonesIngresoEgreso{
-        width:100%;
-        justify-content:center;
-    }
-
-    .botonesIngresoEgreso .btn{
-        width:100%;
-    }
-
-    .table{
-        font-size:14px;
-    }
+@media (max-width: 767.98px) {
+  .productos-page h2 {
+    text-align: center;
+  }
 }

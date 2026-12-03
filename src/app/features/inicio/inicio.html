@@ -1,162 +1,218 @@
-<main>
+<main class="productos-page">
+  @if (productoSeleccionado) {
+    <app-registrar-entrada-salida-stock
+      [productoSeleccionado]="productoSeleccionado"
+      [tipoMovimiento]="tipoMovimiento"
+      (movimientoGuardado)="movimientoGuardado()"
+      (cerrar)="productoSeleccionado = null"
+    />
+  }
 
-@if (productoSeleccionado) {
-  <app-registrar-entrada-salida-stock
-    [productoSeleccionado]="productoSeleccionado"
-    [tipoMovimiento]="tipoMovimiento"
-    (movimientoGuardado)="movimientoGuardado()"
-    (cerrar)="productoSeleccionado = null"
-  />
-}
-        
-  
- <div class="container mt-4">
+  <div class="container py-3 py-md-4">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 mb-3">
+      <h2 class="mb-0 fw-bold">PRODUCTOS</h2>
+    </div>
 
-              <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3 mb-3">
+    <!-- Filtros y acciones -->
+    <div class="row g-2 mb-4 align-items-end">
+      <div class="col-12 col-md-3">
+        <label class="form-label fw-bold mb-1">Buscar producto</label>
+        <input
+          type="text"
+          class="form-control"
+          placeholder="Escribe el nombre..."
+          [value]="textoBusqueda()"
+          (input)="buscarProducto($any($event.target).value)"
+        />
+      </div>
 
-                  <h2>Productos</h2>
+      <div class="col-12 col-sm-6 col-md-2">
+        <label class="form-label fw-bold mb-1">Categoría</label>
+        <select
+          class="form-select"
+          [value]="categoriaSeleccionada()"
+          (change)="filtrarPorCategoria($any($event.target).value)"
+        >
+          <option value="">Todas</option>
+          @for (cat of categoriasFiltro(); track cat) {
+            <option [value]="cat">{{ cat }}</option>
+          }
+        </select>
+      </div>
 
-              </div>
+      <div class="col-12 col-sm-6 col-md-2">
+        <label class="form-label fw-bold mb-1">Proveedor</label>
+        <select
+          class="form-select"
+          [value]="proveedorSeleccionado()"
+          (change)="filtrarPorProveedor($any($event.target).value)"
+        >
+          <option value="">Todos</option>
+          @for (prov of proveedoresFiltro(); track prov) {
+            <option [value]="prov">{{ prov }}</option>
+          }
+        </select>
+      </div>
 
-                <div class="row g-2 mb-3 align-items-end">
-          <!-- Buscar por nombre -->
-          <div class="col-12 col-md-3">
-             <label class="form-label fw-bold mb-1">Buscar producto</label>
-             <input
-              type="text"
-              class="form-control"
-              placeholder="Escribe el nombre..."
-              [value]="textoBusqueda()"
-              (input)="buscarProducto($any($event.target).value)"/>
-          </div>
+      <div class="col-12 col-md-2">
+        <label class="form-label fw-bold mb-1">Ordenar stock</label>
+        <select
+          class="form-select"
+          [value]="ordenStock()"
+          (change)="cambiarOrdenStock($any($event.target).value)"
+        >
+          <option value="defecto">Por defecto</option>
+          <option value="menor">Menor stock</option>
+          <option value="mayor">Mayor stock</option>
+        </select>
+      </div>
 
-          <!-- Filtrar por Categoría -->
-          <div class="col-12 col-md-2">
-              <label class="form-label fw-bold mb-1">Categoría</label>
-              <select
-              class="form-select"
-              [value]="categoriaSeleccionada()"
-              (change)="filtrarPorCategoria($any($event.target).value)">
-              <option value="">Todas</option>
-               @for (cat of categoriasFiltro(); track cat) {
-               <option [value]="cat">{{ cat }}</option>
-                   }
-               </select>
-          </div>
+      <div class="col-6 col-md-1">
+        <button
+          type="button"
+          class="btn btn-limpiar w-100"
+          title="Limpiar filtros"
+          (click)="limpiarFiltros()"
+        >
+          Limpiar
+        </button>
+      </div>
 
-              <!-- Filtrar por Proveedor -->
-            <div class="col-12 col-md-2">
-               <label class="form-label fw-bold mb-1">Proveedor</label>
-               <select
-                class="form-select"
-                [value]="proveedorSeleccionado()"
-                (change)="filtrarPorProveedor($any($event.target).value)">
-                <option value="">Todos</option>
-                @for (prov of proveedoresFiltro(); track prov) {
-                <option [value]="prov">{{ prov }}</option>
-                     }
-                 </select>
-            </div>
+      <div class="col-6 col-md-2">
+        <button
+          type="button"
+          class="btn btn-acento fw-semibold w-100"
+          (click)="abrirModalNuevoProducto()"
+        >
+          + Nuevo
+        </button>
+      </div>
+    </div>
 
-              <!-- Ordenar por Stock -->
-              <div class="col-12 col-md-2">
-                 <label class="form-label fw-bold mb-1">Ordenar stock</label>
-                 <select
-                     class="form-select"
-                     [value]="ordenStock()"
-                     (change)="cambiarOrdenStock($any($event.target).value)">
-                     <option value="defecto">Por defecto</option>
-                     <option value="menor">Menor stock</option>
-                     <option value="mayor">Mayor stock</option>
-                 </select>
-              </div>
-
-              <!-- Botón Limpiar -->
-              <div class="col-6 col-md-1">
-                   <button class="btn btn-outline-secondary w-100" title="Limpiar filtros" (click)="limpiarFiltros()">
-                        Limpiar
-                   </button>
-              </div>
-
-              <!-- Botón Nuevo Producto -->
-              <div class="col-6 col-md-2">
-                   <button class="btn btn-primary fw-semibold w-100" (click)="abrirModalNuevoProducto()">
-                        + Nuevo
-                   </button>
-              </div>
-              </div>
-
-              <div class="table-responsive">
-                @if (cargando()) {
-               <p class="text-center text-muted my-3">Cargando productos...</p>
-               } @else if (error()) {
-               <div class="alert alert-danger" role="alert">{{ error() }}</div>
-               } @else if (productos().length === 0) {
-               <p class="text-center text-muted my-3">No hay productos registrados todavía.</p>
-               } @else {
-              <table class="table table-striped table-hover table-bordered align-middle">
-
-                  <thead class="table-dark">
-
-                  <tr>
-
-                      <th>id</th>
-                      <th>Nombre</th>
-                      <th>Categoría</th>
-                      <th>Proveedor</th>
-                      <th>Precio Compra</th>
-                      <th>Precio Venta</th>
-                      <th>Stock</th>
-                      <th class="text-center">Acciones</th>
-                      <th>   </th>
-
-                  </tr>
-
-                  </thead>
-
-                  <tbody>
-                  @for (prod of productos(); track prod.idProducto) {
-                      <tr>
-
-                          <td>{{prod.idProducto}}</td>
-                          <td>{{ prod.nombreProducto }}</td>
-                          <td>{{ prod.nombreCategoria}}</td>
-                          <td>{{ prod.nombreProveedor}}</td>
-                          <td>${{ prod.precioCompra }}</td>
-                          <td>${{ prod.precioVenta }}</td>
-                          <td>{{ prod.stock }}</td>
-                   
-                          <td class="text-center">
-                             <button class="btn btn-sm btn-success me-1" (click)="abrirMovimiento(prod, 'INGRESO')">
-                                     + Ingreso
-                             </button>
-                             <button class="btn btn-sm btn-danger" [disabled]="prod.stock === 0" (click)="abrirMovimiento(prod, 'EGRESO')">
-                                     - Egreso
-                             </button>
-                          </td>
-
-                          <td>
-
-                              <button class="btn btn-warning btn-sm" (click)="abrirEditarProducto(prod)">
-                                      Editar
-                              </button>
-
-                          </td>
-
-                      </tr>
-                  }
-                  </tbody>
-              </table>
+    <!-- Estados de carga / error / vacío -->
+    @if (cargando()) {
+      <p class="text-center text-muted my-4">Cargando productos...</p>
+    } @else if (error()) {
+      <div class="alert alert-danger" role="alert">{{ error() }}</div>
+    } @else if (productos().length === 0) {
+      <p class="text-center text-muted my-4">No hay productos registrados todavía.</p>
+    } @else {
+      <!-- ESCRITORIO (>= 768px): Tabla -->
+      <div class="d-none d-md-block table-responsive shadow-sm rounded">
+        <table class="table table-hover table-bordered align-middle mb-0 productos-table">
+          <thead class="table-dark">
+            <tr>
+              <th>ID</th>
+              <th>Nombre</th>
+              <th>Categoría</th>
+              <th>Proveedor</th>
+              <th>Precio Compra</th>
+              <th>Precio Venta</th>
+              <th>Stock</th>
+              <th class="text-center">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (prod of productos(); track prod.idProducto) {
+              <tr>
+                <td>{{ prod.idProducto }}</td>
+                <td class="fw-semibold">{{ prod.nombreProducto }}</td>
+                <td>{{ prod.nombreCategoria }}</td>
+                <td>{{ prod.nombreProveedor }}</td>
+                <td>${{ prod.precioCompra }}</td>
+                <td>${{ prod.precioVenta }}</td>
+                <td>{{ prod.stock }}</td>
+                <td class="text-center">
+                  <div class="d-inline-flex flex-wrap justify-content-center gap-1">
+                    <button
+                      type="button"
+                      class="btn btn-sm btn-ingreso"
+                      (click)="abrirMovimiento(prod, 'INGRESO')"
+                    >
+                      + Ingreso
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn-sm btn-egreso"
+                      [disabled]="prod.stock === 0"
+                      (click)="abrirMovimiento(prod, 'EGRESO')"
+                    >
+                      - Egreso
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn-sm btn-editar"
+                      (click)="abrirEditarProducto(prod)"
+                    >
+                      Editar
+                    </button>
+                  </div>
+                </td>
+              </tr>
             }
+          </tbody>
+        </table>
+      </div>
+
+      <!-- MÓVIL (< 768px): Una tarjeta por producto -->
+      <div class="d-block d-md-none">
+        @for (prod of productos(); track prod.idProducto) {
+          <div class="card producto-card shadow-sm mb-3">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                <div>
+                  <span class="text-muted small">#{{ prod.idProducto }}</span>
+                  <h3 class="h6 fw-bold mb-0">{{ prod.nombreProducto }}</h3>
+                </div>
+                <span class="badge text-bg-dark">Stock: {{ prod.stock }}</span>
               </div>
+
+              <div class="small mb-2">
+                <div><strong>Categoría:</strong> {{ prod.nombreCategoria }}</div>
+                <div><strong>Proveedor:</strong> {{ prod.nombreProveedor }}</div>
+              </div>
+
+              <div class="d-flex justify-content-between small border-top pt-2 mb-3">
+                <span><strong>Compra:</strong> ${{ prod.precioCompra }}</span>
+                <span><strong>Venta:</strong> ${{ prod.precioVenta }}</span>
+              </div>
+
+              <div class="d-flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  class="btn btn-sm btn-ingreso flex-fill"
+                  (click)="abrirMovimiento(prod, 'INGRESO')"
+                >
+                  + Ingreso
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-sm btn-egreso flex-fill"
+                  [disabled]="prod.stock === 0"
+                  (click)="abrirMovimiento(prod, 'EGRESO')"
+                >
+                  - Egreso
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-sm btn-editar w-100"
+                  (click)="abrirEditarProducto(prod)"
+                >
+                  Editar
+                </button>
+              </div>
+            </div>
           </div>
+        }
+      </div>
+    }
+  </div>
 
-         @if (mostrarModalNuevoProducto) {
-  <app-registrar-producto
-    [productoEditar]="productoAEditar"
-    (guardado)="guardarNuevoProducto()"
-    (cerrar)="mostrarModalNuevoProducto = false"
-  />
-}
-
+  @if (mostrarModalNuevoProducto) {
+    <app-registrar-producto
+      [productoEditar]="productoAEditar"
+      (guardado)="guardarNuevoProducto()"
+      (cerrar)="mostrarModalNuevoProducto = false"
+    />
+  }
 </main>
