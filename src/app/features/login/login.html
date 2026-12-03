@@ -1,9 +1,8 @@
-   <main class="container d-flex justify-content-center align-items-center flex-grow-1 py-5">
+<main class="container d-flex justify-content-center align-items-center flex-grow-1 py-5">
       <div class="card shadow p-4 w-100" style="max-width: 400px; border-radius: 10px;">
-        
-        <div class="text-center mb-4">
+        <div class="text-center mb-4" id="divTitulo">
           <h2 class="fw-bold text-secondary fs-4">INICIAR SESIÓN</h2>
-          <p class="text-muted small">Gestión de Stock</p>
+          <p class="text-muted small">GESTIÓN DE STOCK</p>
         </div>
         <form class="form-card" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
         <!-- Campo Correo / Username -->
@@ -52,7 +51,7 @@
         }
 
         <!-- Botón de Envío -->
-        <div class="btn-group">
+        <div class="btn-container">
           <button class="btn" type="submit" [disabled]="isLoading()">
             {{ isLoading() ? 'Autenticando...' : 'Ingresar' }}
           </button>
@@ -61,4 +60,5 @@
       </form>
 
       </div>
-    </main>
+</main>
+   

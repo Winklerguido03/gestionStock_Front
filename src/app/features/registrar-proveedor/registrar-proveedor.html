@@ -21,23 +21,37 @@
           <div class="row g-3">
             <div class="col-12">
               <label class="form-label fw-bold">Nombre del proveedor</label>
-              <input type="text" class="form-control" placeholder="Ej: Snacks"
+              <input type="text" 
+                     class="form-control" 
+                     placeholder="Ej: Arcor"
                      [(ngModel)]="nuevoProveedor.nombreProveedor" />
             </div>
           </div>  
-          <div class="col-md-4">
+          <div class="col-12">
               <label class="form-label fw-bold">Telefono</label>
-              <input type="text" class="form-control" min="0" [(ngModel)]="nuevoProveedor.telefono" />
+              <input type="text" 
+                     class="form-control" 
+                     min="0" 
+                     placeholder="+543451220099"
+                     [(ngModel)]="nuevoProveedor.telefono" />
             </div>
 
-            <div class="col-md-4">
+            <div class="col-12">
               <label class="form-label fw-bold">Email</label>
-              <input type="text" class="form-control" min="0" [(ngModel)]="nuevoProveedor.email" />
+              <input type="text" 
+                     class="form-control" 
+                     min="0"
+                     placeholder="proveedor@gmail.com" 
+                     [(ngModel)]="nuevoProveedor.email" />
             </div>        
 
-            <div class="col-md-4">
+            <div class="col-12">
               <label class="form-label fw-bold">Dirección</label>
-              <input type="text" class="form-control" min="0" [(ngModel)]="nuevoProveedor.direccion" />
+              <input type="text" 
+                     class="form-control" 
+                     min="0" 
+                     placeholder=""
+                     [(ngModel)]="nuevoProveedor.direccion" />
             </div>
             
             <div class="modal-footer">
